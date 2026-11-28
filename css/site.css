@@ -558,6 +558,30 @@
   color: var(--text-serif);
 }
 
+.recipe-board-photo,
+.recipe-process-photo {
+  margin: var(--space-5) 0 0;
+  display: grid;
+  gap: var(--space-2);
+}
+.recipe-steps li > .recipe-process-photo {
+  grid-column: 2;
+  margin-top: var(--space-3);
+}
+:is(.recipe-board-photo, .recipe-process-photo) img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+  background: var(--surface-2);
+}
+:is(.recipe-board-photo, .recipe-process-photo) figcaption {
+  font: 400 var(--text-sm)/1.5 var(--font-sans);
+  color: var(--text-muted);
+}
+
 .recipe-steps {
   margin: 0;
   padding: 0;
@@ -655,7 +679,8 @@
 @media print {
   .site-header, .site-footer, .skip-link, .breadcrumb,
   .recipe-actions, .recipe-video, .recipe-gear,
-  .recipe-bridge, .related-posts, .author-bio, .cta-band {
+  .recipe-bridge, .related-posts, .author-bio, .cta-band,
+  .recipe-board-photo, .recipe-process-photo {
     display: none !important;
   }
   body {

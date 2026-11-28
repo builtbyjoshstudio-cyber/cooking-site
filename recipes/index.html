@@ -39,7 +39,7 @@
 <link rel="stylesheet" href="/css/tokens.css?v=e6976ee263">
 <link rel="stylesheet" href="/css/base.css?v=5a6e1b4cbb">
 <link rel="stylesheet" href="/css/components.css?v=a04d1c5175">
-<link rel="stylesheet" href="/css/site.css?v=bc5f622225">
+<link rel="stylesheet" href="/css/site.css?v=1e1772bba6">
 <!-- theme.js stays in <head> without defer: it applies the saved theme before first paint -->
 <script src="/js/theme.js?v=3421720062"></script>
 <script src="/js/nav.js?v=a16bc0e1ce" defer></script>
@@ -110,6 +110,18 @@
         "position": 6,
         "url": "https://cooking.builtbyjoshstudio.com/recipes/chocolate-chip-cookie-dough/",
         "name": "Scratch Chocolate Chip Cookie Dough"
+      },
+      {
+        "@type": "ListItem",
+        "position": 7,
+        "url": "https://cooking.builtbyjoshstudio.com/recipes/rotisserie-chicken-breakdown/",
+        "name": "Zero-Waste Rotisserie Chicken Breakdown"
+      },
+      {
+        "@type": "ListItem",
+        "position": 8,
+        "url": "https://cooking.builtbyjoshstudio.com/recipes/rotisserie-chicken-stock/",
+        "name": "Homemade Rotisserie Chicken Stock"
       }
     ]
   }
@@ -262,9 +274,10 @@
     <button type="button" class="recipe-filter__btn" data-recipe-filter="all" aria-pressed="true">All</button>
     <button type="button" class="recipe-filter__btn" data-recipe-filter="one-pan-dinners" aria-pressed="false">One-Pan Dinners</button>
     <button type="button" class="recipe-filter__btn" data-recipe-filter="dips-and-sides" aria-pressed="false">Dips &amp; Sides</button>
+    <button type="button" class="recipe-filter__btn" data-recipe-filter="prep-and-basics" aria-pressed="false">Prep &amp; Basics</button>
     <button type="button" class="recipe-filter__btn" data-recipe-filter="scratch-baking" aria-pressed="false">Scratch Baking</button>
   </div>
-  <p class="recipe-filter__count" data-recipe-count aria-live="polite">Showing 6 recipes</p>
+  <p class="recipe-filter__count" data-recipe-count aria-live="polite">Showing 8 recipes</p>
 
   <section class="section" style="padding-top:0" aria-label="Recipes and playbooks">
     <div class="grid-cards">
@@ -352,6 +365,34 @@
         <a class="recipe-card__cta" href="/recipes/chocolate-chip-cookie-dough/">Open recipe →</a>
       </div>
     </article>
+    <article class="card recipe-card" data-recipe-card data-category="prep-and-basics">
+      <a class="recipe-card__media" href="/recipes/rotisserie-chicken-breakdown/">
+        <img src="/images/books/jjk-rotisserie-breakdown-5min-poster.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="Breaking down a warm store-bought rotisserie chicken on a cutting board with two sorting bowls" />
+      </a>
+      <div class="card__body">
+        <div class="recipe-card__meta">
+          <span class="badge">Josh &bull; Prep &amp; Technique</span>
+          <span class="recipe-card__tag">Chef&#x27;s knife, cutting board &amp; 2 bowls</span>
+        </div>
+        <h2><a href="/recipes/rotisserie-chicken-breakdown/">Zero-Waste Rotisserie Chicken Breakdown</a></h2>
+        <p class="recipe-card__hook">How to break down a store rotisserie chicken in five minutes with nothing wasted — dark meat pulled warm by hand, breasts taken off whole, and the carcass saved straight for homemade stock.</p>
+        <a class="recipe-card__cta" href="/recipes/rotisserie-chicken-breakdown/">Open playbook →</a>
+      </div>
+    </article>
+    <article class="card recipe-card" data-recipe-card data-category="prep-and-basics">
+      <a class="recipe-card__media" href="/recipes/rotisserie-chicken-stock/">
+        <img src="/images/books/jjk-chicken-stock-11min-poster.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="Homemade rotisserie chicken stock strained into deli containers and ice cube trays" />
+      </a>
+      <div class="card__body">
+        <div class="recipe-card__meta">
+          <span class="badge">Josh &bull; By Feel</span>
+          <span class="recipe-card__tag">Stock pot, 2 fine-mesh strainers, spider &amp; cheesecloth</span>
+        </div>
+        <h2><a href="/recipes/rotisserie-chicken-stock/">Homemade Rotisserie Chicken Stock</a></h2>
+        <p class="recipe-card__hook">Leftover rotisserie carcass turned into nearly 5 quarts of rich homemade chicken stock — aromatics sweated dry before water touches the pot, simmered 13 hours on low, and strained clean.</p>
+        <a class="recipe-card__cta" href="/recipes/rotisserie-chicken-stock/">Open playbook →</a>
+      </div>
+    </article>
     </div>
   </section>
 </div>
@@ -407,7 +448,7 @@
     <p class="site-footer__brands">Tynkr Tools &amp; Co and <a href="https://littleacrelearning.com" rel="noopener">Little Acre Learning</a> are brands of Built by Josh Studio LLC.</p>
   </div>
 </footer>
-<script src="/js/recipes.js?v=50285343c2" defer></script>
+<script src="/js/recipes.js?v=d8497d41d0" defer></script>
 <script src="/js/ga4-events.js?v=f345395c6c" defer></script>
 </body>
 </html>
