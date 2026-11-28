@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>if(location.protocol.indexOf("http")===0&&/\/index\.html$/i.test(location.pathname))location.replace(location.pathname.slice(0,-10)+location.search+location.hash);</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QDSPBB7S9J"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+  gtag('set', 'ads_data_redaction', true);
+  gtag('js', new Date());
+  var gaKeep = new URLSearchParams(); new URLSearchParams(location.search).forEach(function (v, k) { if (k.indexOf('utm_') === 0) gaKeep.append(k, v); });
+  gtag('config', 'G-QDSPBB7S9J', { page_location: location.origin + location.pathname + (gaKeep.toString() ? '?' + gaKeep.toString() : ''), page_referrer: document.referrer.split(/[?#]/)[0], allow_google_signals: false, allow_ad_personalization_signals: false });
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Calculate Calories and Macros for a Homemade Recipe</title>
+<meta name="description" content="How homemade recipe nutrition math works — summing ingredient weights, dividing by servings, the 4-4-9 macro split, raw vs. cooked traps, and custom label entries.">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="canonical" href="https://cooking.builtbyjoshstudio.com/blog/recipe-nutrition-calculator/">
+<meta property="og:title" content="How to Calculate Calories and Macros for a Homemade Recipe">
+<meta property="og:description" content="How homemade recipe nutrition math works — summing ingredient weights, dividing by servings, the 4-4-9 macro split, raw vs. cooked traps, and custom label entries.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://cooking.builtbyjoshstudio.com/blog/recipe-nutrition-calculator/">
+<meta property="og:image" content="https://cooking.builtbyjoshstudio.com/images/products/recipe-nutrition-calculator.webp">
+<meta property="og:site_name" content="Josh &amp; Jordan&#x27;s Kitchen">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to Calculate Calories and Macros for a Homemade Recipe">
+<meta name="twitter:description" content="How homemade recipe nutrition math works — summing ingredient weights, dividing by servings, the 4-4-9 macro split, raw vs. cooked traps, and custom label entries.">
+<meta name="twitter:image" content="https://cooking.builtbyjoshstudio.com/images/products/recipe-nutrition-calculator.webp">
+<link rel="alternate" type="application/rss+xml" title="Josh &amp; Jordan&#x27;s Kitchen — Blog" href="https://cooking.builtbyjoshstudio.com/feed.xml">
+<link rel="icon" href="/icons/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/icons/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="preload" href="/fonts/playfair-display-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/be-vietnam-pro-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css?v=ac58de8e6c">
+<link rel="stylesheet" href="/fonts/fonts-vietnamese.css?v=96e6ae2194">
+<link rel="stylesheet" href="/css/tokens.css?v=e6976ee263">
+<link rel="stylesheet" href="/css/base.css?v=5a6e1b4cbb">
+<link rel="stylesheet" href="/css/components.css?v=a04d1c5175">
+<link rel="stylesheet" href="/css/site.css?v=bc5f622225">
+<!-- theme.js stays in <head> without defer: it applies the saved theme before first paint -->
+<script src="/js/theme.js?v=3421720062"></script>
+<script src="/js/nav.js?v=a16bc0e1ce" defer></script>
+<!-- offline support: every page registers the service worker (review finding 1) -->
+<script src="/tools/kinetic.js?v=f935f39fab" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "How to Calculate Calories and Macros for a Homemade Recipe",
+  "description": "How homemade recipe nutrition math works — summing ingredient weights, dividing by servings, the 4-4-9 macro split, raw vs. cooked traps, and custom label entries.",
+  "author": {
+    "@type": "Person",
+    "@id": "https://builtbyjoshstudio.com/about.html#josh",
+    "name": "Josh Tran",
+    "url": "https://builtbyjoshstudio.com/about.html"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://builtbyjoshstudio.com/#organization",
+    "name": "Built by Josh Studio LLC",
+    "url": "https://builtbyjoshstudio.com"
+  },
+  "mainEntityOfPage": "https://cooking.builtbyjoshstudio.com/blog/recipe-nutrition-calculator/",
+  "image": "https://cooking.builtbyjoshstudio.com/images/products/recipe-nutrition-calculator.webp",
+  "datePublished": "2026-11-28T00:00:00Z",
+  "dateModified": "2026-11-28T00:00:00Z"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Josh & Jordan's Kitchen",
+      "item": "https://cooking.builtbyjoshstudio.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://cooking.builtbyjoshstudio.com/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "How to Calculate Calories and Macros for a Homemade Recipe",
+      "item": "https://cooking.builtbyjoshstudio.com/blog/recipe-nutrition-calculator/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://builtbyjoshstudio.com/#organization",
+  "name": "Built by Josh Studio LLC",
+  "alternateName": [
+    "BBJ Studio",
+    "Built by Josh Studio"
+  ],
+  "legalName": "Built by Josh Studio LLC",
+  "url": "https://builtbyjoshstudio.com",
+  "logo": {
+    "@type": "ImageObject",
+    "url": "https://builtbyjoshstudio.com/images/logo/logo.webp",
+    "width": 512,
+    "height": 512
+  },
+  "image": "https://builtbyjoshstudio.com/images/logo/logo.webp",
+  "founder": {
+    "@type": "Person",
+    "@id": "https://builtbyjoshstudio.com/about.html#josh",
+    "name": "Josh Tran"
+  },
+  "foundingDate": "2026-05-13",
+  "foundingLocation": {
+    "@type": "Place",
+    "address": {
+      "@type": "PostalAddress",
+      "addressRegion": "KS",
+      "addressCountry": "US"
+    }
+  },
+  "address": {
+    "@type": "PostalAddress",
+    "addressRegion": "KS",
+    "addressCountry": "US"
+  },
+  "areaServed": "Worldwide",
+  "brand": [
+    {
+      "@type": "Brand",
+      "name": "Built by Josh Studio",
+      "description": "Original digital zodiac art bundles — Western signs, Chinese signs, zodiac landscapes, and zodiac realms — sold as print-ready, POD-licensed digital downloads."
+    },
+    {
+      "@type": "Brand",
+      "name": "Tynkr Tools & Co",
+      "description": "Notion OS templates and Excel and Google Sheets workbooks for creators, solopreneurs, and personal-finance milestones."
+    }
+  ],
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "email": "support@builtbyjoshstudio.com",
+    "contactType": "customer support",
+    "areaServed": "Worldwide",
+    "availableLanguage": "English"
+  },
+  "sameAs": [
+    "https://linktr.ee/builtbyjoshstudio",
+    "https://www.youtube.com/@TalesofInkShadowsStudio",
+    "https://www.youtube.com/@joshandjordanskitchen",
+    "https://tynkrtoolsandco.etsy.com",
+    "https://www.etsy.com/shop/BuiltByJoshStudio",
+    "https://www.redbubble.com/people/BBJStudio/shop"
+  ],
+  "identifier": [
+    {
+      "@type": "PropertyValue",
+      "propertyID": "Kansas Business ID",
+      "value": "10076138"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://cooking.builtbyjoshstudio.com/#kitchen",
+  "name": "Josh & Jordan's Kitchen",
+  "url": "https://cooking.builtbyjoshstudio.com/",
+  "description": "Josh & Jordan's Kitchen (Built by Josh Studio LLC) publishes no-talking home cooking and scratch baking videos, free kitchen calculators, cooking essays, and Nước Mắm: A Vietnamese Family Cookbook.",
+  "knowsAbout": [
+    "Home cooking",
+    "Scratch baking",
+    "Vietnamese home cooking",
+    "Roasting",
+    "Brining",
+    "Bread dough hydration",
+    "Food safety",
+    "Kitchen calculators"
+  ],
+  "parentOrganization": {
+    "@id": "https://builtbyjoshstudio.com/#organization"
+  },
+  "sameAs": [
+    "https://www.youtube.com/@joshandjordanskitchen",
+    "https://www.tiktok.com/@JOSHANDJORDANSKITCHEN",
+    "https://www.instagram.com/JOSHANDJORDANSKITCHEN",
+    "https://www.facebook.com/joshandjordanskitchen/"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do you calculate calories and macros per serving for a recipe?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Convert every ingredient into grams, multiply its gram weight by its calories, protein, carbs, fat, fiber, and sodium per 100 grams, sum the entire recipe, and divide by the number of servings. The calculator applies this same formula across weights, volumes using ingredient densities, counted eggs, and custom entries."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does raw versus cooked weight change recipe calories so much?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Grains and meats gain or lose water when cooked, which has zero calories and alters nutrient density per gram. For example, 100 grams of dry jasmine rice absorbs water and turns into roughly 250 grams cooked, so specifying dry or cooked keeps the weight math accurate."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do macro calories sometimes differ slightly from total calories?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Macro energy bars use the standard 4-4-9 factors: 4 calories per gram of protein, 4 per gram of carbohydrate, and 9 per gram of fat. Summing those three numbers can differ slightly from the overall calorie figure because reference databases adjust for dietary fiber, organic acids, and alcohol."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What should I do when an ingredient is not in the database?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Check the Warnings and Missing Items panel, which flags unmatched lines, to-taste entries, and ambiguous items like plain rice, pasta, or chicken. Enter specialty or branded items in the Custom Ingredients form using package label numbers per 100 grams or total recipe weight, saved locally in your browser."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" id="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="/" aria-label="Josh and Jordan's Kitchen — home">
+      <span class="mark" aria-hidden="true">J<span class="amp">&amp;</span>J</span>
+      <span class="brand__name">Josh &amp; Jordan's Kitchen</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <ul class="site-nav__list">
+        <li><a href="/videos/">Videos</a></li>
+        <li><a href="/recipes/">Recipes</a></li>
+        <li><a href="/tools/">Tools</a></li>
+        <li><a href="/cookbook/">Cookbook</a></li>
+        <li><a href="/blog/">Blog</a></li>
+      </ul>
+      <div class="theme-switch theme-switch--compact" role="group" aria-label="Color theme">
+        <button type="button" data-theme-set="cream"><span class="swatch" aria-hidden="true"></span><span class="label">Cream</span></button>
+        <button type="button" data-theme-set="mint"><span class="swatch" aria-hidden="true"></span><span class="label">Mint</span></button>
+        <button type="button" data-theme-set="rust"><span class="swatch" aria-hidden="true"></span><span class="label">Rust</span></button>
+        <button type="button" data-theme-set="cast-iron"><span class="swatch" aria-hidden="true"></span><span class="label">Cast iron</span></button>
+      </div>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<article class="article container section post">
+  <header class="article__head">
+    <ol class="breadcrumb"><li><a href="/">Home</a></li><li><a href="/blog/">Blog</a></li></ol>
+    <p class="eyebrow">Projects · Kitchen Tools</p>
+    <h1>How to Calculate Calories and Macros for a Homemade Recipe: <span class="hi">Math, Portions, and Caveats</span></h1>
+    <p class="tagline">Converting volume and weight lines into grams, splitting the recipe by servings, handling raw vs. cooked weights, and filling gaps with custom package labels.</p>
+    <div class="article__meta"><span>November 28, 2026</span><span>·</span><span>5 min read</span><span>·</span><span>Built by Josh Studio LLC</span></div>
+  </header>
+  <div class="prose post__body">
+<div class="post-summary short"><span class="short__label">The Short Version</span><p>Homemade recipe nutrition comes from three steps: convert every ingredient line into grams, multiply each gram weight by its nutrition per 100 g and sum the batch, then divide by the number of servings. The Recipe Nutrition Calculator applies the 4-4-9 kcal/g macro split, flags dry-versus-cooked ambiguities and unmatched lines instead of guessing, and stores custom brand labels locally in your browser.</p></div>
+
+      <p>Package labels make calories easy for boxed food, and completely useless the second you cook from scratch. To estimate calories, protein, carbs, fat, fiber, and sodium for a homemade pot or batter, every line on the ingredient list has to reach a common unit — grams — before anything can be added up.</p>
+      <p>The math itself is repetitive rather than hard, which is why the <a href="/tools/recipe-nutrition-calculator/">Recipe Nutrition Calculator</a> handles the parsing, density conversions, and serving division in one pass.</p>
+
+      <h2>Converting ingredient lines to grams</h2>
+      <p>Different ingredients arrive on a recipe card in weights, kitchen volumes, or piece counts. Before pulling numbers per 100 grams, each line is reduced to a gram mass:</p>
+      <ul>
+        <li><strong>Fractions and decimals:</strong> Mixed fractions like <code>1 1/2</code> and Unicode fractions like <code>1½</code> or <code>¼</code> are parsed into decimal quantities first.</li>
+        <li><strong>Weight units:</strong> Grams, kilograms (<code>1,000 g</code>), ounces (<code>28.3495 g</code>), and pounds (<code>453.592 g</code>) convert directly.</li>
+        <li><strong>Volume units:</strong> Teaspoons (<code>4.92892 mL</code>), tablespoons (<code>14.7868 mL</code>), fluid ounces (<code>29.5735 mL</code>), cups (<code>240 mL</code>), pints, quarts, gallons, milliliters, and liters convert to mL first and then multiply by the matched ingredient's specific density in g/mL.</li>
+        <li><strong>Skipped and flagged lines:</strong> Blank lines, comments starting with <code>#</code>, <code>//</code>, or <code>Instructions:</code> are ignored, while unmeasured phrases like <code>to taste</code> and unrecognized items are placed in the Unmatched list so nothing silently turns the total into junk.</li>
+      </ul>
+
+      <h2>Per serving vs. total recipe and the 4-4-9 split</h2>
+      <p>Once every matched ingredient and custom entry is summed across the whole batch, you can flip between <strong>Per Serving</strong> (dividing every total by the servings field, at minimum <code>1</code>) and <strong>Total Recipe</strong>. Serving weight displays automatically in grams below 1,000 g and switches to kilograms at 1,000 g or higher.</p>
+      <p>For the macronutrient bar breakdown, calories are computed using the standard <strong>4-4-9</strong> conversion: <strong>4 kcal per gram of protein</strong>, <strong>4 kcal per gram of carbohydrate</strong>, and <strong>9 kcal per gram of fat</strong>. The Estimated Nutrition Facts label also calculates % Daily Value against standard 2,000-calorie reference targets: <strong>78 g</strong> total fat, <strong>2,300 mg</strong> sodium, <strong>275 g</strong> total carbohydrate, and <strong>28 g</strong> dietary fiber.</p>
+
+      <h2>Raw vs. cooked weight and egg profiles</h2>
+      <p>The quickest way to skew a homemade nutrition count is mixing up dry and cooked states. Water carries zero calories, so when grains absorb water or meat loses moisture on the heat, nutrient density per gram shifts sharply. For example, <strong>100 g of dry jasmine rice</strong> absorbs water and yields roughly <strong>250 g of cooked rice</strong> — entering plain <code>rice</code> without saying which state you weighed swings the calories nearly threefold.</p>
+      <p>To prevent quiet mistakes, the calculator checks for bare <code>rice</code> (or jasmine/basmati rice), <code>chicken</code> / <code>chicken breast</code>, and <code>pasta</code>, defaults to dry or raw, and shows one-click buttons so you can lock in <code>dry</code>, <code>raw</code>, or <code>cooked</code> right on the line.</p>
+      <p>Eggs get separate profiles built from USDA SR Legacy per-100 g values because whole eggs, whites, and yolks differ roughly sixfold in calories: a large whole egg counts as <code>50 g</code> at <code>143 kcal/100 g</code> (12.6 g protein, 9.5 g fat), an egg white as <code>33 g</code> at <code>52 kcal/100 g</code>, and an egg yolk as <code>17 g</code> at <code>322 kcal/100 g</code> (or by volume at ~1.03 g/mL).</p>
+
+      <h2>Worked example: pancakes for four</h2>
+      <p>When you open the calculator for the first time, it loads a worked seven-line pancake batter set to 4 servings so you can see the math live:</p>
+      <ul>
+        <li><code>1 1/2 cups all-purpose flour</code>, <code>2 tbsp sugar</code>, <code>2 tsp baking powder</code>, <code>1/2 tsp salt</code>, <code>1 1/4 cups milk</code>, <code>1 large egg</code>, and <code>3 tbsp butter, melted</code>.</li>
+      </ul>
+      <p>Across 4 servings, that batch totals <strong>335 calories per serving</strong> — <strong>35 kcal from protein</strong>, <strong>183 kcal from carbohydrate</strong>, and <strong>115 kcal from fat</strong>. Specialty flours, protein powders, or packaged sauces not in the base database can be entered through the <strong>Custom Ingredients</strong> panel either per 100 g or for the full weight used, and saved locally in your browser via <code>localStorage</code>.</p>
+
+      <h2>Treat the label as a planning estimate</h2>
+      <p>Ingredient density, growing conditions, brand formulation, and cooking moisture loss all introduce real variance. This tool is built strictly for home cooks, meal prep planning, and recipe testing — it is not compliant with FDA commercial food labeling regulations.</p>
+
+      <!-- INLINE CTA -->
+      <div class="inline-cta panel">
+        <div class="inline-label eyebrow eyebrow--plain">Try the Tool</div>
+        <h3>Open the Recipe Nutrition Calculator.</h3>
+        <p>Free, instant, no signup. Paste an ingredient list, set your servings, add custom package labels if needed, and read the per-serving macro breakdown.</p>
+        <a href="/tools/recipe-nutrition-calculator/" class="btn-inline btn">Open the Calculator →</a>
+      </div>
+
+      <h2>Quick reference</h2>
+      <div class="table-wrap">
+        <table class="table table--compact">
+          <caption>Core factors and reference thresholds used by the Recipe Nutrition Calculator.</caption>
+          <thead><tr><th scope="col">Item</th><th scope="col">Basis</th><th scope="col">Note</th></tr></thead>
+          <tbody>
+          <tr><td>Protein &amp; carbs</td><td>4 kcal / g</td><td>4-4-9 macro split</td></tr>
+          <tr><td>Fat</td><td>9 kcal / g</td><td>4-4-9 macro split</td></tr>
+          <tr><td>Daily Values</td><td>78g fat · 275g carb</td><td>2,300mg Na · 28g fiber</td></tr>
+          <tr><td>Large egg (1)</td><td>50 g · 143 kcal</td><td>White 52 · yolk 322/100g</td></tr>
+          <tr><td>Dry vs. cooked</td><td>100g dry → ~250g</td><td>Specify state for rice/meat</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Frequently Asked Questions</h2>
+        <h3>How do you calculate calories and macros per serving for a recipe?</h3>
+        <p>Convert every ingredient into grams, multiply its gram weight by its calories, protein, carbs, fat, fiber, and sodium per 100 grams, sum the entire recipe, and divide by the number of servings. The calculator applies this same formula across weights, volumes using ingredient densities, counted eggs, and custom entries.</p>
+        <h3>Why does raw versus cooked weight change recipe calories so much?</h3>
+        <p>Grains and meats gain or lose water when cooked, which has zero calories and alters nutrient density per gram. For example, 100 grams of dry jasmine rice absorbs water and turns into roughly 250 grams cooked, so specifying dry or cooked keeps the weight math accurate.</p>
+        <h3>Why do macro calories sometimes differ slightly from total calories?</h3>
+        <p>Macro energy bars use the standard 4-4-9 factors: 4 calories per gram of protein, 4 per gram of carbohydrate, and 9 per gram of fat. Summing those three numbers can differ slightly from the overall calorie figure because reference databases adjust for dietary fiber, organic acids, and alcohol.</p>
+        <h3>What should I do when an ingredient is not in the database?</h3>
+        <p>Check the Warnings and Missing Items panel, which flags unmatched lines, to-taste entries, and ambiguous items like plain rice, pasta, or chicken. Enter specialty or branded items in the Custom Ingredients form using package label numbers per 100 grams or total recipe weight, saved locally in your browser.</p>
+
+      <div class="related-posts">
+        <h2 class="related-posts-label">Related Reading</h2>
+        <div class="related-posts-grid grid">
+          <a href="/blog/cost-per-serving-calculator/" class="related-post-card card">
+            <h3>How to Calculate Cost Per Serving</h3>
+            <p>Package-price-to-portion math, weight-vs-volume unit checks, and waste allowances for home cooking or food costing.</p>
+            <span class="related-link">Read the post ↗</span>
+          </a>
+
+          <a href="/blog/building-the-universal-recipe-scaler/" class="related-post-card card">
+            <h3>Building the Universal Recipe Scaler</h3>
+            <p>Resize any ingredient list up or down and convert between US customary and metric units in your browser.</p>
+            <span class="related-link">Read the post ↗</span>
+          </a>
+
+          <a href="/blog/air-fryer-conversion-calculator/" class="related-post-card card">
+            <h3>How to Convert Oven Recipes to an Air Fryer</h3>
+            <p>The -25°F / -20% conversion baseline, eight food presets, and checking at two-thirds of the cook.</p>
+            <span class="related-link">Read the post ↗</span>
+          </a>
+
+          <a href="/blog/what-i-actually-keep-in-my-kitchen/" class="related-post-card card">
+            <h3>What I Keep in My Kitchen</h3>
+            <p>Seven ingredients I always have and the broth-based weekly system behind simple home dinners.</p>
+            <span class="related-link">Read the post ↗</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="author-bio panel panel--inset">
+        <strong>About the Author</strong>
+        <p>Josh Tran is the home cook behind Josh &amp; Jordan's Kitchen, the author of <a href="/cookbook/"><em>Nước Mắm: A Vietnamese Family Cookbook</em></a>, and the builder behind Built by Josh Studio's <a href="/tools/">free kitchen calculators and tools</a>.</p>
+        <a href="/">Explore Josh &amp; Jordan's Kitchen →</a>
+      </div>
+  </div>
+  <aside class="post-aside" aria-label="Sidebar">
+<div class="article-sidebar-sticky card">
+        <img src="/images/products/recipe-nutrition-calculator.webp" alt="Recipe Nutrition Calculator — app screenshot" class="sidebar-thumb" loading="lazy" width="1200" height="600" />
+        <div class="sidebar-kicker">Free Web App</div>
+        <h3 class="sidebar-name">Recipe Nutrition Calculator</h3>
+        <div class="sidebar-price-block">Free</div>
+        <a href="/tools/recipe-nutrition-calculator/" class="sidebar-cta-btn btn btn--primary btn--block">Open the Nutrition Calculator →</a>
+        <ul class="sidebar-checklist">
+          <li>Per-serving or total-recipe calories &amp; macros</li>
+          <li>4-4-9 macro split + Estimated Nutrition Facts label</li>
+          <li>Raw vs. cooked checks &amp; custom label entries</li>
+          <li>Free, no signup, saved locally in browser</li>
+        </ul>
+      </div>
+      <div class="article-sidebar-sticky card">
+        <img src="/images/books/nuoc-mam-og.jpg" alt="Nước Mắm — A Vietnamese Family Cookbook by Josh Tran" class="sidebar-thumb" loading="lazy" width="1200" height="630" />
+        <div class="sidebar-kicker">From My Kitchen</div>
+        <div class="sidebar-name">Nước Mắm — A Vietnamese Family Cookbook</div>
+        <p class="note">56 pages of the food I grew up cooking — balanced by tasting, not measuring. $3.49 direct (EPUB + PDF), plus Kindle and paperback.</p>
+        <a href="/cookbook/" class="sidebar-cta-btn btn btn--primary btn--block">Get the cookbook →</a>
+        <p class="note"><a href="/videos/">Watch the cooks on video →</a></p>
+      </div>
+  </aside>
+  <section class="cta-band bcta panel">
+    <p class="cta-eyebrow eyebrow eyebrow--plain">Try the Tool</p>
+    <h2>Paste your ingredients. <span class="hi">Read the label per serving.</span></h2>
+    <p class="cta-sub">The Recipe Nutrition Calculator is free, local-first, and runs at a single URL — weights, volumes, eggs, custom package labels, and an Estimated Nutrition Facts card right in your browser.</p>
+    <div class="cta-buttons">
+      <a href="/tools/recipe-nutrition-calculator/" class="btn-primary btn btn--primary">Open the Nutrition Calculator →</a>
+      <a href="/tools/cost-per-serving-calculator/" class="btn-secondary btn">Check Cost Per Serving →</a>
+    </div>
+    <div class="contact">Questions or feedback? Reach out at <a href="mailto:support@builtbyjoshstudio.com">support@builtbyjoshstudio.com</a></div>
+  </section>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__grid">
+      <div class="site-footer__brand">
+        <span class="mark" aria-hidden="true">J<span class="amp">&amp;</span>J</span>
+        <p class="tagline" style="font-size:var(--text-base)">real home cooking &amp; baking</p>
+        <div class="divider divider--inline" style="justify-content:flex-start" aria-hidden="true"><span class="diamond"></span></div>
+      </div>
+      <div>
+        <h2>Kitchen</h2>
+        <ul>
+          <li><a href="/videos/">Videos</a></li>
+          <li><a href="/recipes/">Recipes</a></li>
+          <li><a href="/tools/">Tools</a></li>
+          <li><a href="/cookbook/">Cookbook</a></li>
+          <li><a href="/blog/">Blog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>More from the studio</h2>
+        <ul>
+          <li><a href="https://builtbyjoshstudio.com/">Built by Josh Studio</a></li>
+          <li><a href="https://tynkr.builtbyjoshstudio.com/">Tynkr apps</a></li>
+          <li><a href="https://tools.builtbyjoshstudio.com/money/">Money tools</a></li>
+          <li><a href="https://writing.builtbyjoshstudio.com/">J.S. Warden — books</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <address>
+          <a href="mailto:support@builtbyjoshstudio.com">support@builtbyjoshstudio.com</a>
+        </address>
+        <ul style="margin-top:var(--space-4)">
+          <li><a href="https://www.youtube.com/@joshandjordanskitchen" rel="noopener">YouTube</a></li>
+          <li><a href="https://www.tiktok.com/@JOSHANDJORDANSKITCHEN" rel="noopener">TikTok</a></li>
+          <li><a href="https://www.instagram.com/JOSHANDJORDANSKITCHEN" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.facebook.com/joshandjordanskitchen/" rel="noopener">Facebook</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="site-footer__legal">
+      <ul>
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="https://builtbyjoshstudio.com/terms.html">Terms</a></li>
+        <li><a href="https://builtbyjoshstudio.com/refunds.html">Refunds</a></li>
+      </ul>
+      <p class="wordmark" style="padding-left:0;text-align:left;margin:0">&copy; <span class="tabular">2026</span> Built by Josh Studio LLC. All rights reserved.</p>
+    </div>
+    <p class="site-footer__brands">Tynkr Tools &amp; Co and <a href="https://littleacrelearning.com" rel="noopener">Little Acre Learning</a> are brands of Built by Josh Studio LLC.</p>
+  </div>
+</footer>
+<script src="/js/ga4-events.js?v=f345395c6c" defer></script>
+</body>
+</html>

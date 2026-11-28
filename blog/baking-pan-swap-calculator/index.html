@@ -67,7 +67,7 @@
   "mainEntityOfPage": "https://cooking.builtbyjoshstudio.com/blog/baking-pan-swap-calculator/",
   "image": "https://cooking.builtbyjoshstudio.com/images/products/pan-swap-calculator.webp",
   "datePublished": "2026-05-18T00:00:00Z",
-  "dateModified": "2026-11-24T00:00:00Z"
+  "dateModified": "2026-11-28T00:00:00Z"
 }
 </script>
 <script type="application/ld+json">
@@ -125,7 +125,7 @@
     "url": "https://builtbyjoshstudio.com"
   },
   "featureList": [
-    "Surface-area engine for square, rectangle, and round pans",
+    "Volume-based scaling engine (footprint × depth) for square, rectangle, round, and loaf pans",
     "Hardcoded equivalents for muffin tins and Bundt pans",
     "Exact ingredient scaling multiplier (e.g. 1.50X)",
     "Dynamic bake-time / temperature depth warning",
@@ -359,23 +359,23 @@
       </ol>
       <p>If the recipe makes a 2-cup batter for an 8×8 and you're moving to a 9×13, the tool tells you to make 1.83× the batter so the depth stays right. One number, no mental math, and no digging around for a conversion table that doesn't list your pan anyway.</p>
 
-      <h2>The Area Engine</h2>
-      <p>Baking math is geometry, and the core of the tool is an area engine. The batter in a pan is, functionally, a volume spread across a surface. If you keep the depth roughly constant, the amount of batter you need scales with the <em>surface area</em> of the pan.</p>
-      <p>So the calculator computes the surface area of the original pan and the target pan and divides them:</p>
+      <h2>The Volume Engine (Footprint × Depth)</h2>
+      <p>Baking math is geometry, and the core of the tool compares pans by volume: <strong>footprint × depth</strong>. That keeps your batter filling the target pan to the same proportion as the original recipe.</p>
+      <p>First the calculator computes each pan's base footprint, then multiplies by pan depth:</p>
       <ul>
-        <li><strong>Rectangles and squares:</strong> length × width.</li>
-        <li><strong>Round pans:</strong> π × radius². A "9-inch round" is a 9-inch diameter, so the radius is 4.5 and the area is about 63.6 sq in.</li>
+        <li><strong>Rectangles, squares, and loaves:</strong> length × width × depth.</li>
+        <li><strong>Round pans:</strong> π × radius² × depth. A "9-inch round" has a 4.5-inch radius, so its footprint is about 63.6 sq in.</li>
       </ul>
-      <p>Divide the target area by the original area and you get the multiplier. An 8×8 (64 sq in) to a 9×13 (117 sq in) is 117 ÷ 64 ≈ 1.83 — but a 9-inch round (63.6 sq in) to an 8×8 (64 sq in) is essentially 1.0, which is why those two pans are famously interchangeable. The tool just makes that instant instead of something you look up and second-guess.</p>
+      <p>When two pans share a standard 2-inch depth, the depth cancels out and the volume ratio matches the footprint ratio: an 8×8 (64 sq in) to a 9×13 (117 sq in) is 117 ÷ 64 ≈ 1.83×, while a 9-inch round (63.6 sq in) to an 8×8 (64 sq in) is essentially 1.0×, which is why those two pans swap cleanly. Once depths differ — like a 3-inch-deep 9×5 loaf pan moving into a 2-inch-deep 9×13 — comparing volume gives ~1.7× instead of 2.6× so you don't drown the tray.</p>
 
       <h2>Converting to a Muffin Tin or a Bundt Pan</h2>
-      <p>Square and round swaps are simple enough, but muffin tins and Bundt pans are where basic area converters stop working. A 12-cup muffin tin is twelve separate wells; a 10-cup Bundt is a ring with sloped sides and a center tube. There's no simple length × width to type in, so most charts leave them out — which makes it easy to overfill the cups or drown the bottom of a Bundt.</p>
-      <p>The clean way around that is a volume-to-area equivalent: measure the pan's cup capacity and translate it to the footprint of a flat pan. Nobody wants to do that math with flour on their hands, so the 12-cup muffin tin and 10-cup Bundt already carry their capacities in the tool — 6 cups brim-full for the muffin tin and 10 cups for the Bundt, each raised 13% to match how flat pans are measured. You pick the pan from the dropdown and get a usable multiplier right away without touching volume formulas.</p>
+      <p>Square and round swaps take length, width, diameter, and depth directly, while muffin tins and Bundt pans don't have simple flat-pan dimensions. A 12-cup muffin tin is twelve separate wells; a 10-cup Bundt is a ring with sloped sides and a center tube, so typed box math leaves most cooks guessing.</p>
+      <p>Instead of flattening those shapes into an artificial area, the calculator converts their measured cup capacities directly onto the same cubic-inch or cubic-centimeter volume scale as flat pans — carrying 6 cups brim-full for a standard 12-cup muffin tin and 10 cups for a Bundt, each raised 13% to match how straight-sided flat pans measure. You pick the pan from the dropdown and get a usable multiplier right away without doing cup-to-cubic-inch arithmetic by hand.</p>
       <p>All of that math stays out of the way in the interface. The best kitchen tools hide the complexity behind one click so you can get on with the bake.</p>
 
       <h2>The Depth Warning</h2>
       <p>A multiplier alone is a half-answer, and a half-answer in baking is how you get a raw center.</p>
-      <p>Here's the trap: surface area scaling keeps the <em>total batter</em> right, but it doesn't guarantee the batter <em>depth</em> is the same. Move a recipe into a smaller-footprint, taller pan and the batter sits deeper. Deeper batter at the same oven temperature means the outside sets before the inside cooks — burnt edges, gummy middle.</p>
+      <p>Here's the trap: volume scaling keeps the <em>fill level</em> right, not necessarily the <em>bake depth</em>. Move a recipe into a taller, narrower pan — specifically one at least 25% deeper and 2.5 inches or deeper overall — and heat takes longer to reach the center. Deeper batter at the same oven temperature sets the outside before the middle finishes — burnt edges, gummy center.</p>
       <p>So the tool ships a dynamic "Chef's Note." When the swap produces a meaningfully deeper batter level — say, a sheet pan to a loaf-shaped vessel — it automatically warns you to <strong>drop the oven temperature by 25°F (15°C) and extend the baking time by 15–20 minutes</strong>, then verify the absolute center with a toothpick before pulling. The math gets you the right amount of batter; the Chef's Note keeps you from ruining it in the oven anyway. Both halves matter.</p>
 
       <h2>The Capacities Cheat Sheet</h2>
