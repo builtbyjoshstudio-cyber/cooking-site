@@ -270,14 +270,17 @@
 /* ==========================================================================
    HOMEPAGE (replaces builtbyjoshstudio.com/cooking/)
    ========================================================================== */
-.home-hero { padding: clamp(4rem, 10vw, 7rem) 0 clamp(3rem, 8vw, 5rem); text-align: center; }
-.home-hero__inner { display: grid; justify-items: center; gap: var(--space-6); }
-.home-hero__mark { display: grid; justify-items: center; gap: var(--space-5); }
-.home-hero__mark .mark { font-size: clamp(3rem, 6vw, 5.5rem); }
-.home-hero .display-hero { font-size: clamp(2.6rem, 7vw, var(--text-hero)); }
+.home-hero { padding: clamp(2.5rem, 8vw, 6rem) 0 clamp(2.25rem, 6vw, 4.5rem); text-align: center; }
+.home-hero__inner { display: grid; justify-items: center; gap: clamp(1rem, 3vw, var(--space-6)); }
+.home-hero__mark { display: grid; justify-items: center; gap: var(--space-3); }
+.home-hero__mark .mark { font-size: clamp(2.5rem, 6vw, 5.5rem); }
+.home-hero .display-hero { font-size: clamp(2.5rem, 7vw, var(--text-hero)); }
 .home-hero .lede { max-width: 62ch; margin: 0; }
 .home-hero__sub { max-width: 62ch; margin: 0; font: 400 var(--text-base)/1.6 var(--font-serif); color: var(--text-muted); }
 .home-hero__actions { justify-content: center; }
+.home-hero__link { margin: 0; font: 600 var(--text-sm)/1.4 var(--font-sans); }
+.home-hero__link a { color: var(--text-muted); text-decoration: none; }
+.home-hero__link a:hover { color: var(--text); text-decoration: underline; }
 .home-hero__meta { margin: 0; font: 500 var(--text-sm)/1.5 var(--font-sans); color: var(--text-muted); }
 .home-recipes {
   padding: clamp(1.5rem, 4vw, 2.5rem);
@@ -291,6 +294,28 @@
 }
 .home-recipes h2 { font-size: var(--text-2xl); }
 .home-recipes p:not(.eyebrow) { margin: 0; max-width: 62ch; font: 400 var(--text-base)/1.6 var(--font-serif); color: var(--text-serif); }
+.home-recipes__grid {
+  width: 100%;
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: minmax(0, 1fr);
+  text-align: left;
+}
+@media (min-width: 760px) {
+  .home-recipes__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.home-recipe-card { display: grid; align-content: start; color: var(--text); text-decoration: none; }
+.home-recipe-card img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; display: block; background: var(--surface-2); }
+.home-recipe-card h3 { font-size: var(--text-lg); margin: 0; }
+.home-recipe-card:hover { color: var(--text); box-shadow: var(--shadow-card), 0 0 0 1px var(--border); }
+.home-recipe-card:focus-visible { outline-color: var(--focus); }
+.home-recipes__more-label {
+  margin: var(--space-2) 0 0;
+  font: 700 var(--text-xs)/1.2 var(--font-sans);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
 .home-yt-pitch { margin: var(--space-4) auto 0; max-width: 62ch; text-align: center; font: 400 var(--text-sm)/1.55 var(--font-serif); color: var(--text-muted); }
 .section-intro { max-width: 62ch; margin: 0; font: 400 var(--text-base)/1.6 var(--font-serif); color: var(--text-serif); }
 .home-more { justify-content: center; margin-top: var(--space-8); }
@@ -722,7 +747,7 @@
    PANELS (kit v2.3) — the site's own cards and panels read the --panel-*
    tokens like the kit's .card / .results / .buy-box. Only rust differs.
    ========================================================================== */
-:is(.article-sidebar-sticky, .inline-cta, .cta-band, .series, .part-card, .home-recipes, .recipe-spec-bar, .recipe-board, .recipe-cues, .recipe-gear, .recipe-bridge) {
+:is(.article-sidebar-sticky, .inline-cta, .cta-band, .series, .part-card, .home-recipes, .home-recipe-card, .recipe-spec-bar, .recipe-board, .recipe-cues, .recipe-gear, .recipe-bridge) {
   --bg: var(--panel-bg);
   --surface: var(--panel-surface);
   --surface-2: var(--panel-surface-2);
