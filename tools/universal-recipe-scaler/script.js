@@ -12,10 +12,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const unitMetricBtn = document.getElementById('unit-metric');
     let currentUnit = 'imperial';
     const copyBtn = document.getElementById('copy-btn');
+    const copyStatus = document.getElementById('copy-status');
     const printBtn = document.getElementById('print-btn');
     const useDensityCheckbox = document.getElementById('use-density');
     const clearRecipeBtn = document.getElementById('clear-recipe-btn');
     const exampleNote = document.getElementById('example-note');
+    const jumpSummary = document.getElementById('jump-summary');
 
     let currentMultiplier = 1;
 
@@ -184,6 +186,14 @@ document.addEventListener('DOMContentLoaded', () => {
             else localStorage.setItem('savedRecipe', text);
         } catch (e) { /* storage blocked: scaling still works, it just isn't remembered */ }
         if (exampleNote) exampleNote.style.display = text === EXAMPLE_RECIPE ? 'block' : 'none';
+
+        const nonEmptyCount = text.split('\n').filter(l => l.trim()).length;
+        if (jumpSummary) {
+            const multStr = Number.isInteger(currentMultiplier) ? currentMultiplier : Number(currentMultiplier.toFixed(2));
+            jumpSummary.textContent = nonEmptyCount
+                ? `Scaled (${multStr}x · ${nonEmptyCount} ${nonEmptyCount === 1 ? 'line' : 'lines'})`
+                : 'Paste ingredients to scale';
+        }
 
         const eggTipBox = document.getElementById('egg-tip-box');
         const volumetricWarningBox = document.getElementById('volumetric-warning-box');
@@ -542,31 +552,73 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    customScaleBtn.addEventListener('click', () => {
+    function applyCustomScale() {
         const orig = parseFloat(originalServings.value);
         const target = parseFloat(targetServings.value);
-        
+
         if (orig > 0 && target > 0) {
             currentMultiplier = target / orig;
-            
-            scaleButtons.forEach(b => b.classList.remove('active'));
-            
-            let displayMult = Number.isInteger(currentMultiplier) ? currentMultiplier : currentMultiplier.toFixed(2);
+
+            scaleButtons.forEach(b => {
+                const s = parseFloat(b.dataset.scale);
+                b.classList.toggle('active', Math.abs(s - currentMultiplier) < 1e-6);
+            });
+
+            const displayMult = Number.isInteger(currentMultiplier) ? currentMultiplier : Number(currentMultiplier.toFixed(2));
             currentMultiplierDisplay.textContent = `${displayMult}x`;
-            
+
             scaleRecipe();
         }
-    });
+    }
+
+    customScaleBtn.addEventListener('click', applyCustomScale);
+    if (originalServings) {
+        originalServings.addEventListener('input', applyCustomScale);
+        originalServings.addEventListener('change', applyCustomScale);
+    }
+    if (targetServings) {
+        targetServings.addEventListener('input', applyCustomScale);
+        targetServings.addEventListener('change', applyCustomScale);
+    }
 
     if (copyBtn) {
+        let copyTimer = null;
+        if (!copyBtn.dataset.origLabel) copyBtn.dataset.origLabel = copyBtn.textContent;
+        function flashCopy(ok) {
+            clearTimeout(copyTimer);
+            copyBtn.textContent = ok ? 'Copied!' : "Couldn't copy";
+            if (copyStatus) copyStatus.textContent = ok ? 'Scaled ingredients copied to clipboard.' : 'Clipboard access blocked — select the scaled list to copy.';
+            copyTimer = setTimeout(() => {
+                copyBtn.textContent = copyBtn.dataset.origLabel;
+                if (copyStatus) copyStatus.textContent = '';
+            }, 2000);
+        }
+        function fallbackCopy(text) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            let ok = false;
+            try { ok = document.execCommand('copy'); } catch (e) {}
+            document.body.removeChild(ta);
+            copyBtn.focus();
+            flashCopy(ok);
+        }
         copyBtn.addEventListener('click', () => {
             const lines = document.querySelectorAll('.recipe-text');
             const textToCopy = Array.from(lines).map(l => l.innerText).join('\n');
-            navigator.clipboard.writeText(textToCopy).then(() => {
-                const origText = copyBtn.textContent;
-                copyBtn.textContent = 'Copied!';
-                setTimeout(() => copyBtn.textContent = origText, 2000);
-            });
+            if (!textToCopy.trim()) {
+                flashCopy(false);
+                return;
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(textToCopy).then(() => flashCopy(true), () => fallbackCopy(textToCopy));
+            } else {
+                fallbackCopy(textToCopy);
+            }
         });
     }
 

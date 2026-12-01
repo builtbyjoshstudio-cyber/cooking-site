@@ -29,7 +29,7 @@
    ========================================================= */
 (function () {
   'use strict';
-  var CACHE_VERSION = 'b4099ca71bf8';
+  var CACHE_VERSION = '023fcaac400e';
   var PAGES = 'jjk-pages-' + CACHE_VERSION;
   var ASSETS = 'jjk-assets-' + CACHE_VERSION;
 
@@ -91,8 +91,8 @@
       "/tools/recipe-nutrition-calculator/script.js?v=77425639b5",
       "/tools/reverse-roasting-calculator/styles.css?v=cd19599f9f",
       "/tools/reverse-roasting-calculator/script.js?v=c2d0fc5439",
-      "/tools/universal-recipe-scaler/styles.css?v=50dcb7a287",
-      "/tools/universal-recipe-scaler/script.js?v=f57d681b77",
+      "/tools/universal-recipe-scaler/styles.css?v=cde9ee5755",
+      "/tools/universal-recipe-scaler/script.js?v=aaeeef2f35",
       "/tools/yeast-converter/styles.css?v=4bb2d108eb",
       "/tools/yeast-converter/script.js?v=e29cc13290",
       "/css/fonts/PlusJakartaSans-Variable.woff2",

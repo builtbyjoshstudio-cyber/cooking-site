@@ -18,24 +18,73 @@
 
 /* ---- Step 2 restyle: the kit tool parts (css/tool-parts.css), kit tokens only ---- */
 /* the two serving counts stay short, centred number boxes (tools.css gave the studio inputs 90px) */
-.studio-tool .custom-scale .input { width: 5.75rem; text-align: center; }
+.studio-tool .custom-scale .input { width: 5.75rem; text-align: center; min-height: 44px; }
 /* the kit button is wider than the studio's, so on a phone the Scale button drops under the two counts */
 .studio-tool .custom-scale { flex-wrap: wrap; }
 /* the multiplier control keeps its own width when the controls card stacks (tools.css, below 961px) */
 .studio-tool .controls-card > .segmented { align-self: flex-start; }
 /* the multiplier buttons keep .scale-btn (script.js finds them by it); inside the segmented control they do not lift */
 .studio-tool .segmented > .scale-btn:hover { transform: none; }
+/* >= 44px tap targets on all scaler controls (beats tool-parts.css via higher specificity) */
+.studio-tool .scaler-section .segmented { flex-wrap: wrap; }
+.studio-tool .scaler-section .segmented > button {
+  min-height: 44px; min-width: 48px; padding: .75em 1.05em;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.studio-tool .scaler-section .btn { min-height: 44px; }
+.studio-tool .scaler-section .choice { min-height: 44px; align-items: center; }
+.studio-tool .scaler-section .choice__text { display: flex; flex-direction: column; gap: 2px; }
+.studio-tool .scaler-section .density-hint { color: var(--text-muted); font-size: var(--text-xs); line-height: 1.35; }
+.studio-tool .scaler-section .recipe-line { min-height: 44px; align-items: center; padding: 6px 4px; gap: 10px; }
+.studio-tool .scaler-section .input-area .btn { min-height: 44px; }
 /* Copy / Print share the row and wrap at phone width; the panel's grid gap spaces the row */
 .studio-tool .action-buttons { flex-wrap: wrap; margin-top: 0; }
 .studio-tool .action-buttons .btn { flex: 1 1 auto; padding-inline: 1.1em; }
+.studio-tool .copy-status { min-height: 1.2em; color: var(--text-muted); }
+.studio-tool .copy-status:empty { display: none; }
 /* the tool section and the Next Steps card below it were flush; the page's other cards sit 24px apart */
 .studio-tool .scaler-section { margin-bottom: 24px; }
+/* mobile sticky jump pill when controls and textarea push output below the fold */
+.studio-tool .mobile-jump-bar { display: none; }
+@media (max-width: 960px) {
+  .studio-tool .mobile-jump-bar {
+    display: flex; position: sticky; bottom: 10px; z-index: 20;
+    align-items: center; justify-content: space-between; gap: 12px;
+    margin-top: 16px; padding: 10px 14px;
+    background: var(--surface); color: var(--text);
+    border: 1px solid var(--primary); border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+  }
+  .studio-tool .jump-summary { font-size: var(--text-sm); font-weight: 600; color: var(--text); }
+}
+@media (max-width: 760px) {
+  .studio-tool #recipe-input { min-height: 180px; }
+}
+/* Cookbook + playbooks bridge card directly under the scaler output */
+.studio-tool .cookbook-bridge {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px;
+  margin-top: 24px; margin-bottom: 24px; padding: 22px 24px;
+  background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius-lg);
+}
+.studio-tool .cookbook-bridge__copy { flex: 1 1 240px; min-width: 0; max-width: 100%; }
+.studio-tool .cookbook-bridge__eyebrow {
+  display: block; font-family: var(--font-sans); font-size: var(--text-xs); font-weight: 600;
+  text-transform: uppercase; letter-spacing: var(--tracking-wide); color: var(--primary); margin-bottom: 4px;
+}
+.studio-tool .cookbook-bridge__copy p { margin: 0; color: var(--text); font-size: var(--text-base); line-height: 1.5; max-width: 52ch; }
+.studio-tool .cookbook-bridge__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; min-width: 0; max-width: 100%; }
+.studio-tool .cookbook-bridge .btn { white-space: normal; text-align: center; line-height: 1.25; max-width: 100%; }
+.studio-tool .cookbook-bridge .bridge-link {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 4px 0; max-width: 100%;
+  color: var(--primary); font-weight: 600; font-size: var(--text-sm); text-decoration: none;
+}
+.studio-tool .cookbook-bridge .bridge-link:hover { text-decoration: underline; }
 /* the scaled amounts use the kit's numeric face */
 .studio-tool .scaled-results .highlight { font-family: var(--font-numeric); font-variant-numeric: var(--numeric-features); }
 /* the tick-off boxes script.js puts on each recipe line, drawn as the kit checkbox (.choice) */
 .studio-tool .recipe-line input[type="checkbox"] {
   appearance: none; -webkit-appearance: none; flex: none;
-  width: 1.15em; height: 1.15em; margin: .22em 0 0;
+  width: 1.15em; height: 1.15em; margin: 0;
   border: 2px solid var(--field-border-hover); border-radius: 4px; background: var(--field-bg);
   cursor: pointer; display: grid; place-content: center;
   transition: border-color var(--dur-fast), background-color var(--dur-fast);
@@ -54,3 +103,18 @@
 .studio-tool :is(.glass-panel, .results) .btn--ghost:hover { color: var(--surface); }
 /* a ticked-off line keeps its strike-through but stays readable (the studio's 50% opacity fell below 4.5:1) */
 .studio-tool .recipe-line input[type="checkbox"]:checked + .recipe-text { opacity: 1; color: var(--text-muted); }
+
+@media print {
+  @page { margin: 0.5in; }
+  body { background: #fff !important; color: #111 !important; }
+  .skip-link, .site-header, .hero, .controls-card, .input-area,
+  .mobile-jump-bar, .action-buttons, .copy-status, .cookbook-bridge,
+  .tips-section, .next-steps-card, .glance, .faq-card,
+  .net-band, .footer, .site-footer { display: none !important; }
+  .page.tool-shell { max-width: none; margin: 0; padding: 0; }
+  .recipe-workarea { display: block; }
+  .output-area.results {
+    background: #fff !important; color: #111 !important;
+    box-shadow: none !important; border: 0 !important; padding: 0 !important;
+  }
+}
