@@ -376,6 +376,10 @@ document.addEventListener('DOMContentLoaded', () => {
         // Render Summary Card
         summaryModeTitle.textContent = displayMode === 'serving' ? 'Per Serving' : 'Total Recipe';
         statCalories.textContent = Math.round(currentCal);
+        const mobileSummaryText = document.getElementById('mobile-summary-text');
+        if (mobileSummaryText) {
+            mobileSummaryText.textContent = `${Math.round(currentCal)} kcal ${displayMode === 'serving' ? '/ serving' : 'total'}`;
+        }
 
         // Render Macro Visualizer splits (using 4-4-9)
         const kcalProtein = currentProtein * 4;
@@ -533,6 +537,32 @@ document.addEventListener('DOMContentLoaded', () => {
         return String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     }
 
+    let lastRemovedCustom = null;
+    let undoCustomTimer = null;
+    const undoToast = document.getElementById('undo-toast');
+    const undoToastMsg = document.getElementById('undo-toast-msg');
+    const undoToastBtn = document.getElementById('undo-toast-btn');
+
+    function hideCustomUndoToast() {
+        if (undoToast) undoToast.hidden = true;
+        clearTimeout(undoCustomTimer);
+        undoCustomTimer = null;
+        lastRemovedCustom = null;
+    }
+
+    if (undoToastBtn) {
+        undoToastBtn.addEventListener('click', () => {
+            if (!lastRemovedCustom) return;
+            const { item, index } = lastRemovedCustom;
+            const insertAt = Math.min(index, customIngredients.length);
+            customIngredients.splice(insertAt, 0, item);
+            saveItem('savedCustomIngredients', JSON.stringify(customIngredients));
+            hideCustomUndoToast();
+            renderCustomIngredients();
+            calculateNutrition();
+        });
+    }
+
     function renderCustomIngredients() {
         customActiveList.innerHTML = '';
         if (customIngredients.length === 0) {
@@ -555,14 +585,79 @@ document.addEventListener('DOMContentLoaded', () => {
             `;
 
             row.querySelector('.remove-btn').addEventListener('click', (e) => {
-                const id = e.target.dataset.id;
-                customIngredients = customIngredients.filter(x => x.id !== id);
+                const id = e.currentTarget.dataset.id;
+                const index = customIngredients.findIndex(x => x.id === id);
+                if (index === -1) return;
+                const removed = customIngredients[index];
+                customIngredients.splice(index, 1);
                 saveItem('savedCustomIngredients', JSON.stringify(customIngredients));
                 renderCustomIngredients();
                 calculateNutrition();
+
+                if (undoToast && undoToastMsg) {
+                    lastRemovedCustom = { item: removed, index };
+                    undoToastMsg.textContent = `Removed ${removed.name}.`;
+                    undoToast.hidden = false;
+                    clearTimeout(undoCustomTimer);
+                    undoCustomTimer = setTimeout(hideCustomUndoToast, 6000);
+                }
             });
 
             customActiveList.appendChild(row);
+        });
+    }
+
+    const mobileSummaryJump = document.getElementById('mobile-summary-jump');
+    if (mobileSummaryJump) {
+        mobileSummaryJump.addEventListener('click', () => {
+            const target = document.getElementById('nutrition-output');
+            if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+    }
+
+    const printNutritionBtn = document.getElementById('print-nutrition-btn');
+    if (printNutritionBtn) {
+        printNutritionBtn.addEventListener('click', () => window.print());
+    }
+
+    const copyNutritionBtn = document.getElementById('copy-nutrition-btn');
+    const copyNutritionStatus = document.getElementById('copy-nutrition-status');
+    let copyNutritionTimer = null;
+    if (copyNutritionBtn) {
+        const flashCopy = () => {
+            copyNutritionBtn.textContent = 'Copied!';
+            if (copyNutritionStatus) copyNutritionStatus.textContent = '';
+            clearTimeout(copyNutritionTimer);
+            copyNutritionTimer = setTimeout(() => { copyNutritionBtn.textContent = 'Copy nutrition summary'; }, 2000);
+        };
+        const fallbackCopy = (text) => {
+            const ta = document.createElement('textarea');
+            let ok = false;
+            ta.value = text;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+            document.body.removeChild(ta);
+            copyNutritionBtn.focus();
+            if (ok) flashCopy();
+            else if (copyNutritionStatus) copyNutritionStatus.textContent = "Couldn't copy nutrition summary";
+        };
+        copyNutritionBtn.addEventListener('click', () => {
+            const modeLabel = displayMode === 'serving' ? 'Per Serving' : 'Total Recipe';
+            const text = [
+                `Recipe Nutrition Summary (${modeLabel}, ${lblServings.textContent} servings, ${lblServingSize.textContent})`,
+                `Calories: ${lblCalories.textContent} kcal`,
+                `Protein: ${lblProtein.textContent} | Carbs: ${lblCarbs.textContent} (Fiber: ${lblFiber.textContent}) | Fat: ${lblFat.textContent}`,
+                `Sodium: ${lblSodium.textContent}`
+            ].join('\n');
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(flashCopy, () => fallbackCopy(text));
+            } else {
+                fallbackCopy(text);
+            }
         });
     }
 

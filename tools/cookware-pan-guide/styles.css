@@ -12,7 +12,7 @@
 /* the view tabs are the kit segmented control (tool-parts.css); on a narrow screen the
    three labels wrap inside their pills instead of widening the page */
 .studio-tool .tab-controls-wrapper .segmented { max-width: 100%; }
-.studio-tool .tab-controls-wrapper .segmented > button { line-height: 1.25; text-align: center; }
+.studio-tool .tab-controls-wrapper .segmented > button { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; line-height: 1.25; text-align: center; }
 @media (max-width: 480px) {
     .studio-tool .tab-controls-wrapper .segmented > button { padding: .5em .75em; letter-spacing: .03em; }
 }

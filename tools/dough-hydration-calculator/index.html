@@ -167,7 +167,7 @@
 <link rel="stylesheet" href="/css/tokens.css?v=e6976ee263">
 <link rel="stylesheet" href="/css/chrome.css?v=04f9a9fc23">
 <link rel="stylesheet" href="/css/tool-bridge.css?v=cb83419ca4">
-<link rel="stylesheet" href="/css/tool-parts.css?v=ba7a255de3">
+<link rel="stylesheet" href="/css/tool-parts.css?v=66edb623b2">
 <script src="/js/theme.js?v=3421720062"></script>
 <script src="/js/nav.js?v=a16bc0e1ce" defer></script>
 
@@ -220,14 +220,16 @@
     </div>
   </header>
 
-  <div class="tool-controls">
+  <div class="tool-controls no-print">
     <div class="segmented">
       <button type="button" id="unit-imperial" class="active">Imperial (oz)</button>
       <button type="button" id="unit-metric">Metric (g)</button>
     </div>
   </div>
 
-  <div class="glass type-card" style="margin-bottom: 24px;">
+  <div class="tool-split">
+  <div class="no-print">
+  <div class="glass type-card" style="margin-bottom: 0;">
     <div class="role">1. Recipe Configuration</div>
 
     <div class="form">
@@ -296,7 +298,13 @@
     </div>
   </div>
 
-  <div class="results" style="margin-bottom: 24px;">
+  <div id="mobile-summary-bar" class="mobile-summary-bar" role="region" aria-label="Live dough formula summary">
+    <span id="mobile-summary-text" class="mobile-summary-bar__text">72% hydration</span>
+    <button type="button" id="mobile-summary-jump" class="btn btn--sm btn--ghost">Formula &darr;</button>
+  </div>
+  </div>
+
+  <div id="dough-results" class="results" style="margin-bottom: 0;">
     <div class="results__hero" style="justify-items: center; text-align: center;">
       <div style="text-align: center;">
         <div class="lbl" style="margin-bottom: 8px;">Total Yield</div>
@@ -346,13 +354,26 @@
 
     <div id="absorbency-warning-container" class="alert alert--error" style="display: none;"></div>
 
-    <div class="form-actions">
+    <div class="form-actions no-print" style="flex-wrap: wrap;">
+      <button type="button" id="copy-formula-btn" class="btn">Copy baker's weights</button>
       <button type="button" id="copy-link-btn" class="btn btn--ghost" aria-label="Copy link to these numbers">Copy link</button>
       <span id="copy-link-status" role="status" style="font-size: var(--text-xs); color: var(--text-muted);"></span>
     </div>
   </div>
+  </div>
 
-  <div class="glass" style="margin-bottom: 24px; padding: 24px; text-align: center;">
+  <section class="cookbook-bridge" aria-label="Cookbook and free playbooks">
+    <div class="cookbook-bridge__copy">
+      <p class="cookbook-bridge__eyebrow">Cook without rigid recipes</p>
+      <p>Get <strong>Nước Mắm</strong> — the kitchen-math &amp; Vietnamese Pantry Playbook ($3.49), including flavor ratios, pantry notes, and technique breakdowns.</p>
+    </div>
+    <div class="cookbook-bridge__actions">
+      <a class="btn btn--sm" href="/cookbook/">Get the Cookbook &rarr;</a>
+      <a class="bridge-link" href="/recipes/">Or browse our free cook-by-feel playbooks &rarr;</a>
+    </div>
+  </section>
+
+  <div class="glass next-steps-card" style="margin-bottom: 24px; padding: 24px; text-align: center;">
     <h2 style="font-family: var(--font-ui); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: var(--tracking-label); color: var(--muted); margin: 0 0 14px;">Next Steps for Your Cook</h2>
     <div style="display: flex; flex-direction: column; gap: 10px; font-size: 14px;">
       <a id="pipeline-link-pan" href="../pan-swap-calculator/" style="color: var(--accent); text-decoration: none; font-weight: 600;">Need to scale? Adjust your dough to a specific baking pan size with the Pan Swap Calculator &rarr;</a>
@@ -360,7 +381,7 @@
     </div>
   </div>
 
-  <div class="glass" style="margin-bottom: 24px; padding: 24px;">
+  <div class="glass no-print" style="margin-bottom: 24px; padding: 24px;">
     <h2 style="font-family: var(--font-ui); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: var(--tracking-label); color: var(--accent); margin-top: 0; margin-bottom: 18px;">How to Build Your Dough</h2>
     <div class="onboarding-steps">
       <div class="step-col">
@@ -395,7 +416,7 @@
   </div>
 
   <!-- Explanatory Prose & FAQ Section -->
-  <div class="glass" style="margin-bottom: 24px; padding: 24px; text-align: left;">
+  <div class="glass faq-card" style="margin-bottom: 24px; padding: 24px; text-align: left;">
     <h2 style="font-family: var(--font-display); font-weight: 800; font-size: 20px; letter-spacing: -0.02em; margin-top: 0; margin-bottom: 12px;">How dough hydration is calculated</h2>
     <p style="margin-bottom: 12px; line-height: 1.6; color: var(--ink);">Dough hydration is the weight of water in a dough expressed as a percentage of the flour — not of the total dough. This is the heart of baker's percentages: flour is always the 100% baseline, and every other ingredient is measured against it. A dough with 1,000g of flour and 720g of water is at 72% hydration. Working this way means a recipe scales cleanly to any batch size and stays consistent regardless of the units you use, which is why bakers measure by weight rather than by cups.</p>
     <p style="margin-bottom: 12px; line-height: 1.6; color: var(--ink);">This calculator works in that direction: set your target hydration and the batch size you want — either a total dough weight or a flour weight — and it returns the exact flour, water, salt, and yeast by weight. Salt and yeast are set as their own baker's percentages of the flour, the same way a written formula would express them. For alkaline noodle doughs it swaps yeast for kansui, and for egg pasta it offers an egg-for-water conversion, since those doughs are built differently from leavened bread.</p>
@@ -564,7 +585,7 @@
 </footer>
 
 <script src="../ingredients-db.js?v=dd06fee0fc"></script>
-<script src="script.js?v=31d420837e" defer></script>
+<script src="script.js?v=e3a8ec753b" defer></script>
 <script src="../kinetic.js?v=f935f39fab" defer></script>
 </body>
 </html>

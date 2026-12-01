@@ -369,7 +369,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     // Calculate on button click or input changes
-    calculateBtn.addEventListener("click", calculateThawing);
+    if (calculateBtn) calculateBtn.addEventListener("click", calculateThawing);
     proteinType.addEventListener("change", calculateThawing);
     meatWeight.addEventListener("input", calculateThawing);
     cookTime.addEventListener("input", calculateThawing);

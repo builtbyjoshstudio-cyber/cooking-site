@@ -142,6 +142,21 @@ document.addEventListener('DOMContentLoaded', () => {
             meatWeightInput.style.opacity = '1';
         }
         updatePullTempLink();
+        generateTimeline();
+    });
+
+    meatWeightInput.addEventListener('input', () => {
+        if (parseFloat(meatWeightInput.value) > 0) generateTimeline();
+    });
+    meatWeightInput.addEventListener('change', () => {
+        if (parseFloat(meatWeightInput.value) > 0) generateTimeline();
+    });
+
+    targetTimeInput.addEventListener('input', () => {
+        if (targetTimeInput.value) generateTimeline();
+    });
+    targetTimeInput.addEventListener('change', () => {
+        if (targetTimeInput.value) generateTimeline();
     });
 
     // Next Steps hand-off: ?protein=&unit= open the Pull Temp Calculator on the same meat.
@@ -197,7 +212,6 @@ document.addEventListener('DOMContentLoaded', () => {
         const targetTimeStr = targetTimeInput.value; // e.g. "18:00"
 
         if (!meatKey || !targetTimeStr) {
-            alert('Please enter a valid meat type and target time.');
             return;
         }
 
@@ -215,7 +229,6 @@ document.addEventListener('DOMContentLoaded', () => {
             weightDesc = `1 rack of`;
         } else {
             if (isNaN(weightInputVal) || weightInputVal <= 0) {
-                alert('Please enter a valid weight.');
                 return;
             }
             totalCookTimeMins = data.bands ? bandCookTime(data.bands, weight) : Math.round(weight * data.minsPerPound);
@@ -335,7 +348,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    generateBtn.addEventListener('click', generateTimeline);
+    if (generateBtn) generateBtn.addEventListener('click', generateTimeline);
 
     function setUnitSystem(unit) {
         currentUnit = unit;
@@ -350,10 +363,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (weightLabel) weightLabel.textContent = "Weight (lbs)";
         }
         updatePullTempLink();
-        const items = timelineOutput.querySelectorAll('li');
-        if (items.length > 0 && !items[0].classList.contains('placeholder-text')) {
-            generateTimeline();
-        }
+        generateTimeline();
     }
 
     if (unitImperialBtn) unitImperialBtn.addEventListener('click', () => setUnitSystem('imperial'));
@@ -362,10 +372,33 @@ document.addEventListener('DOMContentLoaded', () => {
     // ---------------------------------------------------------
     // Clipboard Logic
     // ---------------------------------------------------------
+    function flashCopyBtn() {
+        const originalText = 'Copy to Clipboard';
+        copyBtn.textContent = 'Copied!';
+        setTimeout(() => {
+            copyBtn.textContent = originalText;
+        }, 2000);
+    }
+
+    function fallbackCopyTimeline(text) {
+        const ta = document.createElement('textarea');
+        let ok = false;
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+        copyBtn.focus();
+        if (ok) flashCopyBtn();
+        else showCopyLinkStatus("Couldn't copy timeline");
+    }
+
     copyBtn.addEventListener('click', () => {
         const items = timelineOutput.querySelectorAll('li');
         if (items.length === 0 || items[0].classList.contains('placeholder-text')) {
-            alert('Please generate a timeline first.');
             return;
         }
 
@@ -377,16 +410,11 @@ document.addEventListener('DOMContentLoaded', () => {
             clipboardText += `${time} | ${step}\n  - ${desc}\n\n`;
         });
 
-        navigator.clipboard.writeText(clipboardText).then(() => {
-            const originalText = copyBtn.textContent;
-            copyBtn.textContent = 'Copied!';
-            setTimeout(() => {
-                copyBtn.textContent = originalText;
-            }, 2000);
-        }).catch(err => {
-            console.error('Failed to copy text: ', err);
-            alert('Failed to copy text.');
-        });
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(clipboardText).then(flashCopyBtn, () => fallbackCopyTimeline(clipboardText));
+        } else {
+            fallbackCopyTimeline(clipboardText);
+        }
     });
 
     // ---------------------------------------------------------
@@ -501,9 +529,7 @@ document.addEventListener('DOMContentLoaded', () => {
             targetTimeInput.value = "18:00";
         }
 
-        if (protein || weight !== null || time !== null) {
-            generateTimeline();
-        }
+        generateTimeline();
     }
 
     parseUrlParameters();

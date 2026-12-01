@@ -364,20 +364,14 @@ function setUnitSystem(unit) {
         unitMetricBtn.classList.remove('active');
     }
     updateUI();
-    if (pullTempOutput.innerText !== '--°F' && pullTempOutput.innerText !== '--°C') {
-        calculate();
-    }
+    calculate();
 }
 
 unitImperialBtn.addEventListener('click', () => setUnitSystem('imperial'));
 unitMetricBtn.addEventListener('click', () => setUnitSystem('metric'));
 
-// Once a result is on screen, any input change must refresh it, or a stale
-// pull temp (e.g. a beef number after switching to chicken) stays up and in Copy.
 function recalcIfShowing() {
-    if (pullTempOutput.innerText !== '--°F' && pullTempOutput.innerText !== '--°C') {
-        calculate();
-    }
+    calculate();
 }
 
 meatType.addEventListener('change', () => {
@@ -393,30 +387,48 @@ cutSize.addEventListener('change', () => {
 finalDoneness.addEventListener('change', recalcIfShowing);
 
 cookingMethod.addEventListener('change', () => {
-    if (pullTempOutput.innerText !== '--°F' && pullTempOutput.innerText !== '--°C') {
-        calculate();
-    }
+    calculate();
 });
 
-calculateBtn.addEventListener('click', calculate);
+if (calculateBtn) calculateBtn.addEventListener('click', calculate);
 
 // Initial Setup
 updateUI();
 
 // Copy to Clipboard logic
+function flashCopyPullBtn() {
+    copyBtn.innerText = 'Copied!';
+    setTimeout(() => {
+        copyBtn.innerText = 'Copy to Clipboard';
+    }, 2000);
+}
+
+function fallbackCopyPullText(text) {
+    const ta = document.createElement('textarea');
+    let ok = false;
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    copyBtn.focus();
+    if (ok) flashCopyPullBtn();
+    else showCopyLinkStatus("Couldn't copy");
+}
+
 copyBtn.addEventListener('click', () => {
     if (pullTempOutput.innerText === '--°F' || pullTempOutput.innerText === '--°C') return;
     
-    const isCelsius = (currentUnit === 'metric');
     const textToCopy = `Perfect Roast Pull Temp Calculation:\nMeat: ${meatType.options[meatType.selectedIndex].text}\nCut: ${cutSize.options[cutSize.selectedIndex].text}\nPull From Heat At: ${pullTempOutput.innerText}\nTarget Final Temp: ${targetTempOutput.innerText}\nNote: ${restWarning.innerText}`;
     
-    navigator.clipboard.writeText(textToCopy).then(() => {
-        const originalText = copyBtn.innerText;
-        copyBtn.innerText = 'Copied!';
-        setTimeout(() => {
-            copyBtn.innerText = originalText;
-        }, 2000);
-    });
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(textToCopy).then(flashCopyPullBtn, () => fallbackCopyPullText(textToCopy));
+    } else {
+        fallbackCopyPullText(textToCopy);
+    }
 });
 
 // Share links: only built when "Copy link" is clicked, never written to the
@@ -509,9 +521,7 @@ function parseUrlParameters() {
         }
     }
 
-    if (protein) {
-        calculate();
-    }
+    calculate();
 }
 
 parseUrlParameters();

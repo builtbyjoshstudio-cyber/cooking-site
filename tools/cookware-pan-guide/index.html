@@ -130,11 +130,11 @@
 <link rel="stylesheet" href="/css/studio/tokens.css?v=f58e0d92c0">
 <link rel="stylesheet" href="/css/studio/components.css?v=09a4d9f402">
 <link rel="stylesheet" href="/css/studio/tools.css?v=76acb59400">
-<link rel="stylesheet" href="styles.css?v=31bbf7af9c">
+<link rel="stylesheet" href="styles.css?v=6d73967aa3">
 <link rel="stylesheet" href="/css/tokens.css?v=e6976ee263">
 <link rel="stylesheet" href="/css/chrome.css?v=04f9a9fc23">
 <link rel="stylesheet" href="/css/tool-bridge.css?v=cb83419ca4">
-<link rel="stylesheet" href="/css/tool-parts.css?v=ba7a255de3">
+<link rel="stylesheet" href="/css/tool-parts.css?v=66edb623b2">
 <script src="/js/theme.js?v=3421720062"></script>
 <script src="/js/nav.js?v=a16bc0e1ce" defer></script>
 
@@ -188,7 +188,7 @@
   </header>
 
   <!-- Interactive Navigation Tabs -->
-  <div class="tab-controls-wrapper">
+  <div class="tab-controls-wrapper no-print">
     <div class="segmented" role="tablist">
       <button type="button" id="tab-btn-advisor" class="active" role="tab" aria-selected="true" aria-controls="view-advisor">Cookware Advisor</button>
       <button type="button" id="tab-btn-explorer" role="tab" aria-selected="false" aria-controls="view-explorer">Materials Explorer</button>
@@ -200,7 +200,7 @@
   <div id="view-advisor" class="tab-view active">
     
     <!-- First screen interactive block -->
-    <div class="glass type-card selector-card" style="margin-bottom: 24px; padding: 22px;">
+    <div class="glass type-card selector-card no-print" style="margin-bottom: 24px; padding: 22px;">
       <div class="role" style="margin-bottom: 14px;">Select Cooking Task</div>
       
       <div class="field">
@@ -310,7 +310,7 @@
     </div>
 
     <!-- Default Prompt before Selection -->
-    <div id="advisor-placeholder" class="glass" style="padding: 40px; text-align: center; color: var(--muted); margin-bottom: 24px;">
+    <div id="advisor-placeholder" class="glass no-print" style="padding: 40px; text-align: center; color: var(--muted); margin-bottom: 24px;">
       <span style="font-size: 36px; display: block; margin-bottom: 14px;">🍳</span>
       <p style="font-size: 15px; margin: 0;">Select a cooking task from the dropdown above to view recommended pan shapes, materials, heat control tips, and safety warnings.</p>
     </div>
@@ -350,8 +350,19 @@
     </div>
   </div>
 
+  <section class="cookbook-bridge" aria-label="Cookbook and free playbooks">
+    <div class="cookbook-bridge__copy">
+      <p class="cookbook-bridge__eyebrow">Cook without rigid recipes</p>
+      <p>Get <strong>Nước Mắm</strong> — the kitchen-math &amp; Vietnamese Pantry Playbook ($3.49), including flavor ratios, pantry notes, and technique breakdowns.</p>
+    </div>
+    <div class="cookbook-bridge__actions">
+      <a class="btn btn--sm" href="/cookbook/">Get the Cookbook &rarr;</a>
+      <a class="bridge-link" href="/recipes/">Or browse our free cook-by-feel playbooks &rarr;</a>
+    </div>
+  </section>
+
   <!-- Next Steps for Your Cook -->
-  <div class="glass" style="margin-bottom: 24px; padding: 24px; text-align: center;">
+  <div class="glass next-steps-card" style="margin-bottom: 24px; padding: 24px; text-align: center;">
     <h3 style="font-family: var(--font-ui); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: var(--tracking-label); color: var(--muted); margin: 0 0 14px;">Next Steps for Your Cook</h3>
     <div style="display: flex; flex-direction: column; gap: 10px; font-size: 14px;">
       <a id="pipeline-link-pan" href="../pan-swap-calculator/" style="color: var(--accent); text-decoration: none; font-weight: 600;">Need to swap pan sizes or adjust scaling? Try the Pan Swap Calculator &rarr;</a>
@@ -377,7 +388,7 @@
   </div>
 
   <!-- Explanatory Prose Section -->
-  <div class="glass" style="margin-bottom: 24px; padding: 24px; text-align: left;">
+  <div class="glass faq-card" style="margin-bottom: 24px; padding: 24px; text-align: left;">
     <h2 style="font-family: var(--font-display); font-weight: 800; font-size: 20px; letter-spacing: -0.02em; margin-top: 0; margin-bottom: 12px;">Understanding heat transfer and cookware materials</h2>
     <p style="margin-bottom: 12px; line-height: 1.6; color: var(--ink);">Choosing cookware is one of the most effective ways to control heat transfer in your kitchen. Different metals behave according to unique physical laws. High-density, high-mass materials like Cast Iron store large amounts of thermal energy (heat capacity), but respond very slowly to burner changes. Light, highly conductive metals like Copper transfer heat almost instantly (thermal responsiveness) but empty their energy reserves the moment cold food hits the surface.</p>
     <p style="margin-bottom: 24px; line-height: 1.6; color: var(--ink);">Matching your pan material to your cooking task makes execution much easier: stainless steel excels at building fond for pan sauces, seasoned carbon steel provides naturally slick surfaces for high-heat stir-frying, and nonstick allows low-fat delicate cooking. Treat these recommendations as practical guidelines rather than absolute rules—fine culinary results can be achieved on any cookware with proper heat management and technique.</p>

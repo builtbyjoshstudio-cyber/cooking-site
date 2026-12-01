@@ -169,11 +169,11 @@
 <link rel="stylesheet" href="/css/studio/tokens.css?v=f58e0d92c0">
 <link rel="stylesheet" href="/css/studio/components.css?v=09a4d9f402">
 <link rel="stylesheet" href="/css/studio/tools.css?v=76acb59400">
-<link rel="stylesheet" href="styles.css?v=711502ca09">
+<link rel="stylesheet" href="styles.css?v=b5e5e325c1">
 <link rel="stylesheet" href="/css/tokens.css?v=e6976ee263">
 <link rel="stylesheet" href="/css/chrome.css?v=04f9a9fc23">
 <link rel="stylesheet" href="/css/tool-bridge.css?v=cb83419ca4">
-<link rel="stylesheet" href="/css/tool-parts.css?v=ba7a255de3">
+<link rel="stylesheet" href="/css/tool-parts.css?v=66edb623b2">
 <script src="/js/theme.js?v=3421720062"></script>
 <script src="/js/nav.js?v=a16bc0e1ce" defer></script>
 
@@ -226,6 +226,8 @@
     </div>
   </header>
 
+  <div class="tool-split tool-split--wide-left">
+  <div class="no-print">
   <div class="glass type-card" style="margin-bottom: 24px; padding: 24px;">
     <div class="role">Recipe Parameters</div>
 
@@ -242,7 +244,7 @@
     </div>
   </div>
 
-  <div class="glass type-card" style="margin-bottom: 24px; padding: 24px;">
+  <div class="glass type-card" style="margin-bottom: 0; padding: 24px;">
     <div class="role">Ingredients Ledger</div>
 
     <div class="ledger-header">
@@ -268,7 +270,13 @@
     </div>
   </div>
 
-  <div class="results" style="margin-bottom: 24px;">
+  <div id="mobile-summary-bar" class="mobile-summary-bar" role="region" aria-label="Live cost summary">
+    <span id="mobile-summary-text" class="mobile-summary-bar__text">$3.06 / serving &middot; $12.24 total</span>
+    <button type="button" id="mobile-summary-jump" class="btn btn--sm btn--ghost">Breakdown &darr;</button>
+  </div>
+  </div>
+
+  <div id="cost-results" class="results" style="margin-bottom: 0;">
     <div class="results__hero" style="justify-items: center; gap: 24px; text-align: center;">
       <div>
         <div class="lbl" style="margin-bottom: 8px;">Cost Per Serving</div>
@@ -287,9 +295,32 @@
         <!-- Dynamic Breakdown Row List gets injected here -->
       </div>
     </div>
+
+    <div class="no-print" style="margin-top: 20px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; align-items: center;">
+      <button type="button" id="copy-breakdown-btn" class="btn btn--ghost">Copy cost breakdown</button>
+      <button type="button" id="print-breakdown-btn" class="btn btn--ghost">Print sheet</button>
+      <span id="copy-breakdown-status" role="status" style="font-size: var(--text-xs); color: var(--text-muted);"></span>
+    </div>
+  </div>
   </div>
 
-  <div class="glass" style="margin-bottom: 24px; padding: 24px; text-align: center;">
+  <div id="undo-toast" class="undo-toast" role="status" aria-live="polite" hidden>
+    <span id="undo-toast-msg"></span>
+    <button type="button" id="undo-toast-btn" class="btn btn--sm">Undo</button>
+  </div>
+
+  <section class="cookbook-bridge" aria-label="Cookbook and free playbooks">
+    <div class="cookbook-bridge__copy">
+      <p class="cookbook-bridge__eyebrow">Cook without rigid recipes</p>
+      <p>Get <strong>Nước Mắm</strong> — the kitchen-math &amp; Vietnamese Pantry Playbook ($3.49), including flavor ratios, pantry notes, and technique breakdowns.</p>
+    </div>
+    <div class="cookbook-bridge__actions">
+      <a class="btn btn--sm" href="/cookbook/">Get the Cookbook &rarr;</a>
+      <a class="bridge-link" href="/recipes/">Or browse our free cook-by-feel playbooks &rarr;</a>
+    </div>
+  </section>
+
+  <div class="glass next-steps-card" style="margin-bottom: 24px; padding: 24px; text-align: center;">
     <h2 style="font-family: var(--font-ui); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: var(--tracking-label); color: var(--muted); margin: 0 0 14px;">Next Steps for Your Cook</h2>
     <div style="display: flex; flex-direction: column; gap: 10px; font-size: 14px;">
       <a id="pipeline-link-scaler" href="../universal-recipe-scaler/" style="color: var(--accent); text-decoration: none; font-weight: 600;">Need a different batch size? Scale the recipe with the Universal Recipe Scaler &rarr;</a>
@@ -315,7 +346,7 @@
   </div>
 
   <!-- Explanatory Prose & FAQ Section -->
-  <div class="glass" style="margin-bottom: 24px; padding: 24px; text-align: left;">
+  <div class="glass faq-card" style="margin-bottom: 24px; padding: 24px; text-align: left;">
     <h2 style="font-family: var(--font-display); font-weight: 800; font-size: 20px; letter-spacing: -0.02em; margin-top: 0; margin-bottom: 12px;">How to calculate cost per serving</h2>
     <p style="margin-bottom: 12px; line-height: 1.6; color: var(--ink);">Knowing what a dish costs to make is the difference between guessing at a menu price and setting one with confidence. The math is simple in principle — divide the cost of every ingredient you used by the number of servings — but it gets fiddly fast, because you rarely use a whole package of anything. You buy a five-pound bag of flour and use 300 grams of it; you buy a dozen eggs and use three.</p>
     <p style="margin-bottom: 12px; line-height: 1.8; color: var(--ink); font-family: var(--font-mono); font-size: 13px;">Ingredient cost = pack price &times; (amount used &divide; pack size)<br>Cost per serving = total ingredient cost &divide; number of servings</p>
@@ -497,7 +528,7 @@
 
   <datalist id="ingredients-list"></datalist>
   <script src="../ingredients-db.js?v=dd06fee0fc"></script>
-  <script src="script.js?v=bd8b1af951" defer></script>
+  <script src="script.js?v=c6b0a7a5a3" defer></script>
   <script src="../kinetic.js?v=f935f39fab" defer></script>
   <script src="/js/migrate-import.js?v=86a620170f" defer></script>
 </body>

@@ -167,26 +167,40 @@ document.addEventListener("DOMContentLoaded", () => {
         updateUI();
     }
 
-    function setWeightUnit(unit) {
+    function setWeightUnit(unit, syncVolume = true) {
         currentWeightUnit = unit;
+        if (syncVolume) {
+            currentVolumeUnit = unit === 'kg' ? 'metric' : 'imperial';
+        }
         if (unit === 'kg') {
-            unitMetricBtn.classList.add('active');
-            unitImperialBtn.classList.remove('active');
+            if (unitMetricBtn) unitMetricBtn.classList.add('active');
+            if (unitImperialBtn) unitImperialBtn.classList.remove('active');
         } else {
-            unitImperialBtn.classList.add('active');
-            unitMetricBtn.classList.remove('active');
+            if (unitImperialBtn) unitImperialBtn.classList.add('active');
+            if (unitMetricBtn) unitMetricBtn.classList.remove('active');
+        }
+        if (volumeUnitMetricBtn && volumeUnitImperialBtn) {
+            if (currentVolumeUnit === 'metric') {
+                volumeUnitMetricBtn.classList.add('active');
+                volumeUnitImperialBtn.classList.remove('active');
+            } else {
+                volumeUnitImperialBtn.classList.add('active');
+                volumeUnitMetricBtn.classList.remove('active');
+            }
         }
         updateUI();
     }
 
     function setVolumeUnit(unit) {
         currentVolumeUnit = unit;
-        if (unit === 'metric') {
-            volumeUnitMetricBtn.classList.add('active');
-            volumeUnitImperialBtn.classList.remove('active');
-        } else {
-            volumeUnitImperialBtn.classList.add('active');
-            volumeUnitMetricBtn.classList.remove('active');
+        if (volumeUnitMetricBtn && volumeUnitImperialBtn) {
+            if (unit === 'metric') {
+                volumeUnitMetricBtn.classList.add('active');
+                volumeUnitImperialBtn.classList.remove('active');
+            } else {
+                volumeUnitImperialBtn.classList.add('active');
+                volumeUnitMetricBtn.classList.remove('active');
+            }
         }
         updateUI();
     }
@@ -304,12 +318,14 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         // Render Water
+        let waterSummary = '';
         if (!isDry) {
             const liters = waterGrams / 1000;
             const quarts = liters * 1.05669;
             
             if (isMetricLiquid) {
                 const totalVol = liters < 1 ? `${(liters * 1000).toFixed(0)} ml` : `${liters.toFixed(2)} L`;
+                waterSummary = totalVol;
                 const step1Vol = (liters * 0.25) < 1 ? `${((liters * 0.25) * 1000).toFixed(0)} ml` : `${(liters * 0.25).toFixed(2)} L`;
                 const step2Vol = (liters * 0.75) < 1 ? `${((liters * 0.75) * 1000).toFixed(0)} ml` : `${(liters * 0.75).toFixed(2)} L`;
                 
@@ -321,6 +337,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     </div>
                 `;
             } else {
+                waterSummary = `${quarts.toFixed(1)} qt`;
                 waterOutput.innerHTML = `
                     <div style="font-size: 24px; font-weight: 600; margin-bottom: 8px;">${quarts.toFixed(1)} Quarts (${liters.toFixed(1)} L)</div>
                     <div style="font-size: 13px; color: var(--text-soft); font-weight: 400; line-height: 1.4; text-align: left; font-family: var(--font-ui);">
@@ -329,6 +346,13 @@ document.addEventListener("DOMContentLoaded", () => {
                     </div>
                 `;
             }
+        }
+
+        const mobileSummaryText = document.getElementById("mobile-summary-text");
+        if (mobileSummaryText) {
+            mobileSummaryText.textContent = isDry
+                ? `Dry brine: ${saltVolumeOutput.textContent} salt`
+                : `${saltVolumeOutput.textContent} salt · ${waterSummary} water`;
         }
 
         // Render Sugar
@@ -422,14 +446,43 @@ document.addEventListener("DOMContentLoaded", () => {
         updatePipelineLinks();
     }
 
-    calculateBtn.addEventListener("click", calculate);
+    if (calculateBtn) calculateBtn.addEventListener("click", calculate);
+
+    const mobileSummaryJump = document.getElementById("mobile-summary-jump");
+    if (mobileSummaryJump) {
+        mobileSummaryJump.addEventListener("click", () => {
+            const target = document.getElementById("brine-results");
+            if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+    }
+
+    function flashCopyBrineBtn() {
+        copyBtn.textContent = "Copied!";
+        setTimeout(() => copyBtn.textContent = "Copy to Clipboard", 2000);
+    }
+
+    function fallbackCopyBrineText(text) {
+        const ta = document.createElement("textarea");
+        let ok = false;
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+        copyBtn.focus();
+        if (ok) flashCopyBrineBtn();
+        else showCopyLinkStatus("Couldn't copy brine recipe");
+    }
 
     copyBtn.addEventListener("click", () => {
         let text = `Brine Recipe (${proteinType.options[proteinType.selectedIndex].text}, ${meatWeight.value} ${isKgToggle.checked ? 'kg' : 'lbs'}):\n`;
         text += `Salt: ${saltVolumeOutput.textContent} (${saltWeightOutput.textContent}) of ${saltType.options[saltType.selectedIndex].text}\n`;
         
         if (!isDryBrineToggle.checked) {
-            text += `Water: ${waterOutput.textContent}\n`;
+            text += `Water: ${waterOutput.textContent.replace(/\s+/g, ' ').trim()}\n`;
         }
         
         if (includeSugar.checked) {
@@ -439,11 +492,11 @@ document.addEventListener("DOMContentLoaded", () => {
         text += `Time: ${timeOutput.textContent}\n`;
         text += `Notes: ${notesOutput.innerText}`;
 
-        navigator.clipboard.writeText(text).then(() => {
-            const originalText = copyBtn.textContent;
-            copyBtn.textContent = "Copied!";
-            setTimeout(() => copyBtn.textContent = originalText, 2000);
-        });
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(flashCopyBrineBtn, () => fallbackCopyBrineText(text));
+        } else {
+            fallbackCopyBrineText(text);
+        }
     });
 
     // Share links: only built when "Copy link" is clicked, never written to the

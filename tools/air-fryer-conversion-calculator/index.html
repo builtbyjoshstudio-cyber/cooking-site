@@ -159,7 +159,7 @@
 <link rel="stylesheet" href="/css/tokens.css?v=e6976ee263">
 <link rel="stylesheet" href="/css/chrome.css?v=04f9a9fc23">
 <link rel="stylesheet" href="/css/tool-bridge.css?v=cb83419ca4">
-<link rel="stylesheet" href="/css/tool-parts.css?v=ba7a255de3">
+<link rel="stylesheet" href="/css/tool-parts.css?v=66edb623b2">
 <script src="/js/theme.js?v=3421720062"></script>
 <script src="/js/nav.js?v=a16bc0e1ce" defer></script>
 
@@ -212,14 +212,14 @@
     </div>
   </header>
 
-  <div class="tool-controls">
+  <div class="tool-controls no-print">
     <div class="segmented">
       <button type="button" id="unit-f" class="active">Fahrenheit (&deg;F)</button>
       <button type="button" id="unit-c">Celsius (&deg;C)</button>
     </div>
   </div>
 
-  <div class="glass type-card" style="margin-bottom: 24px;">
+  <div class="glass type-card no-print" style="margin-bottom: 24px;">
     <div class="role">Calculator Inputs</div>
 
     <div style="display: flex; flex-direction: column; gap: 16px;">
@@ -270,13 +270,24 @@
     </div>
     <div class="role">Tips for this food</div>
     <ul class="af-tips" id="tips-list"></ul>
-    <div class="af-share">
+    <div class="af-share no-print">
       <button type="button" class="btn btn--ghost" id="copy-link" aria-label="Copy link to these numbers">Copy link</button>
       <span class="af-share-status" id="copy-status" role="status" aria-live="polite"></span>
     </div>
   </div>
 
-  <div class="glass" style="margin-bottom: 24px; padding: 24px; text-align: center;">
+  <section class="cookbook-bridge" aria-label="Cookbook and free playbooks">
+    <div class="cookbook-bridge__copy">
+      <p class="cookbook-bridge__eyebrow">Cook without rigid recipes</p>
+      <p>Get <strong>Nước Mắm</strong> — the kitchen-math &amp; Vietnamese Pantry Playbook ($3.49), including flavor ratios, pantry notes, and technique breakdowns.</p>
+    </div>
+    <div class="cookbook-bridge__actions">
+      <a class="btn btn--sm" href="/cookbook/">Get the Cookbook &rarr;</a>
+      <a class="bridge-link" href="/recipes/">Or browse our free cook-by-feel playbooks &rarr;</a>
+    </div>
+  </section>
+
+  <div class="glass next-steps-card" style="margin-bottom: 24px; padding: 24px; text-align: center;">
     <h2 style="font-family: var(--font-ui); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: var(--tracking-label); color: var(--muted); margin: 0 0 14px;">Next Steps for Your Cook</h2>
     <div style="display: flex; flex-direction: column; gap: 10px; font-size: 14px;">
       <a href="../perfect-roast-pull-temp-calculator/" style="color: var(--accent); text-decoration: none; font-weight: 600;">Cooking meat? Nail the exact pull temperature &rarr;</a>
@@ -301,7 +312,7 @@
   </div>
 
   <!-- Explanatory Prose & FAQ Section -->
-  <div class="glass" style="margin-bottom: 24px; padding: 24px; text-align: left;">
+  <div class="glass faq-card" style="margin-bottom: 24px; padding: 24px; text-align: left;">
     <h2 style="font-family: var(--font-display); font-weight: 800; font-size: 20px; letter-spacing: -0.02em; margin-top: 0; margin-bottom: 12px;">How oven-to-air-fryer conversion works</h2>
     <p style="margin-bottom: 12px; line-height: 1.6; color: var(--ink);">An air fryer is a compact convection oven: a strong fan pushes hot air over the food in a small chamber, so heat transfers faster and surfaces dry and brown sooner. That efficiency is why the classic conversion rule works — drop the temperature by about 25&deg;F (15&deg;C) and shorten the time by about 20%, and an oven recipe lands close to right in the basket. This calculator starts from that rule and then adjusts by food type: frozen foods and cut vegetables run faster than the rule suggests, while large roasts and baked goods want gentler treatment and more of their original time.</p>
     <p style="margin-bottom: 24px; line-height: 1.6; color: var(--ink);">The honest caveat is that air fryers vary more than ovens — wattage, basket size, and how full the basket is all move the finish line. That's why the tool also gives you a "first check" time at roughly two-thirds of the converted estimate: open the basket, shake or flip, and judge. Two other habits cover almost everything else — cook in a single layer (crowding steams food instead of crisping it), and for meat and fish, confirm doneness with a thermometer rather than the clock: 165&deg;F for poultry (ground poultry included), 160&deg;F for burgers, meatballs and sausage, 145&deg;F for fish, and 145&deg;F plus a 3-minute rest for steaks, chops and roasts of beef, pork, veal and lamb.</p>

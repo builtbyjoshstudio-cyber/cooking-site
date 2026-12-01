@@ -141,7 +141,7 @@
 <link rel="stylesheet" href="/css/tokens.css?v=e6976ee263">
 <link rel="stylesheet" href="/css/chrome.css?v=04f9a9fc23">
 <link rel="stylesheet" href="/css/tool-bridge.css?v=cb83419ca4">
-<link rel="stylesheet" href="/css/tool-parts.css?v=ba7a255de3">
+<link rel="stylesheet" href="/css/tool-parts.css?v=66edb623b2">
 <script src="/js/theme.js?v=3421720062"></script>
 <script src="/js/nav.js?v=a16bc0e1ce" defer></script>
 
@@ -194,13 +194,15 @@
     </div>
   </header>
 
-  <div class="tool-controls">
+  <div class="tool-controls no-print">
     <div class="segmented">
       <button type="button" id="unit-imperial" class="active">Inches</button>
       <button type="button" id="unit-metric">Centimeters</button>
     </div>
   </div>
 
+  <div class="tool-split">
+  <div class="no-print">
   <div class="glass type-card" style="margin-bottom: 24px;">
     <div class="role">1. Original Pan</div>
     <div style="display: flex; gap: 16px; margin-bottom: 16px;">
@@ -227,7 +229,7 @@
         <select id="target-shape" class="select">
           <option value="round">Round</option>
           <option value="square">Square</option>
-          <option value="rectangular">Rectangular</option>
+          <option value="rectangular" selected>Rectangular</option>
           <option value="loaf">Loaf Pan</option>
           <option value="muffin">Muffin Tin (12-Cup Standard)</option>
           <option value="bundt">Bundt/Tube Pan (10-Cup)</option>
@@ -237,7 +239,7 @@
     <div id="target-dims" style="display: flex; flex-wrap: wrap; gap: 16px;"></div>
   </div>
 
-  <details class="glass-lite" style="margin-bottom: 24px; padding: 16px; cursor: pointer; height: auto; overflow: visible;">
+  <details class="glass-lite" style="margin-bottom: 0; padding: 16px; cursor: pointer; height: auto; overflow: visible;">
     <summary style="font-family: var(--font-display); font-size: 15px; font-weight: 700; color: var(--text); list-style: none; display: flex; align-items: center; justify-content: space-between; user-select: none;">
       <span>Standard Pan Capacities Quick-Ref</span>
       <span style="font-size: 12px; color: var(--text-muted);">&#9660;</span>
@@ -261,8 +263,10 @@
       </table>
     </div>
   </details>
+  </div>
 
-  <div class="results" style="margin-bottom: 24px;">
+  <div>
+  <div class="results" style="margin-bottom: 16px;">
     <div class="results__hero" style="justify-items: center; text-align: center;">
       <div style="text-align: center;">
         <div class="lbl" style="margin-bottom: 8px;">Recipe Multiplier</div>
@@ -294,13 +298,26 @@
     </div>
   </div>
 
-  <div style="display: flex; justify-content: flex-end; gap: 12px; flex-wrap: wrap; margin-bottom: 8px;">
+  <div class="no-print" style="display: flex; justify-content: flex-end; gap: 12px; flex-wrap: wrap; margin-bottom: 8px;">
     <span id="copy-link-status" role="status" style="font-family: var(--font-mono); font-size: 12px; color: var(--muted); align-self: center;"></span>
     <button type="button" id="copy-link-btn" class="btn btn--ghost" aria-label="Copy link to these numbers">Copy link</button>
-    <button id="copy-btn" class="btn">Copy to Clipboard</button>
+    <button type="button" id="copy-btn" class="btn">Copy to Clipboard</button>
+  </div>
+  </div>
   </div>
 
-  <div class="glass" style="margin-bottom: 24px; padding: 24px; text-align: center;">
+  <section class="cookbook-bridge" aria-label="Cookbook and free playbooks">
+    <div class="cookbook-bridge__copy">
+      <p class="cookbook-bridge__eyebrow">Cook without rigid recipes</p>
+      <p>Get <strong>Nước Mắm</strong> — the kitchen-math &amp; Vietnamese Pantry Playbook ($3.49), including flavor ratios, pantry notes, and technique breakdowns.</p>
+    </div>
+    <div class="cookbook-bridge__actions">
+      <a class="btn btn--sm" href="/cookbook/">Get the Cookbook &rarr;</a>
+      <a class="bridge-link" href="/recipes/">Or browse our free cook-by-feel playbooks &rarr;</a>
+    </div>
+  </section>
+
+  <div class="glass next-steps-card" style="margin-bottom: 24px; padding: 24px; text-align: center;">
     <h2 style="font-family: var(--font-ui); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: var(--tracking-label); color: var(--muted); margin: 0 0 14px;">Next Steps for Your Cook</h2>
     <div style="display: flex; flex-direction: column; gap: 10px; font-size: 14px;">
       <a id="pipeline-link-dough" href="../dough-hydration-calculator/" style="color: var(--accent); text-decoration: none; font-weight: 600;">Adjusting a bread or pizza recipe? Dial in your ratios with the Dough Hydration Calculator &rarr;</a>
@@ -325,7 +342,7 @@
   </div>
 
   <!-- Explanatory Prose & FAQ Section -->
-  <div class="glass" style="margin-bottom: 24px; padding: 24px; text-align: left;">
+  <div class="glass faq-card" style="margin-bottom: 24px; padding: 24px; text-align: left;">
     <h2 style="font-family: var(--font-display); font-weight: 800; font-size: 20px; letter-spacing: -0.02em; margin-top: 0; margin-bottom: 12px;">How pan conversion is calculated</h2>
     <p style="margin-bottom: 12px; line-height: 1.6; color: var(--ink);">Swapping a recipe from one pan to another comes down to a single number: how much bigger or smaller the new pan is. This calculator works that out from the volume of each pan — its footprint times its depth. A round pan's footprint is π times the radius squared, a square, rectangular or loaf pan is just length times width, and that is multiplied by the depth you enter. Muffin tins and Bundt pans have no sizes to enter, so they use their brim-full capacity: 6 cups for a standard 12-cup muffin tin (each cup holds about half a cup) and 10 cups for the 10-cup Bundt. Footprint times depth runs about 13% over what a real pan holds, because of sloped sides and rounded corners, so those two capacities are raised by the same 13% to compare like with like. Divide the target pan's volume by the original's and you get the recipe multiplier: a value above 1 means you'll need more batter to fill the new pan, below 1 means less.</p>
     <p style="margin-bottom: 24px; line-height: 1.6; color: var(--ink);">Scaling by volume fills the new pan to the same level as the original. When both pans are the same depth, as standard 8x8 and 9x13 pans are at 2 inches, that's the same as matching their footprints. Loaf pans are 2.5 to 3 inches deep, so a 9x5 loaf recipe scales to about 1.7x for a 9x13, not the 2.6x its footprint suggests. The place to be careful is depth: move a recipe from a shallow pan into a much deeper one and the batter sits much taller, which makes the outside set long before the center cooks through. When the calculator detects that kind of swap it flags it, and the fix is to lower the oven temperature by about 25°F and add 15 to 20 minutes, checking the center with a toothpick before pulling. Whenever the pan size changes meaningfully, treat the original bake time as a starting point and watch the pan, not the clock.</p>
@@ -451,7 +468,7 @@
   </div>
 </footer>
 
-<script src="script.js?v=8815c3bd16" defer></script>
+<script src="script.js?v=5a5bdec4ce" defer></script>
 <script src="../kinetic.js?v=f935f39fab" defer></script>
 </body>
 </html>

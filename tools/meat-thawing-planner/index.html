@@ -175,7 +175,7 @@
 <link rel="stylesheet" href="/css/tokens.css?v=e6976ee263">
 <link rel="stylesheet" href="/css/chrome.css?v=04f9a9fc23">
 <link rel="stylesheet" href="/css/tool-bridge.css?v=cb83419ca4">
-<link rel="stylesheet" href="/css/tool-parts.css?v=ba7a255de3">
+<link rel="stylesheet" href="/css/tool-parts.css?v=66edb623b2">
 <script src="/js/theme.js?v=3421720062"></script>
 <script src="/js/nav.js?v=a16bc0e1ce" defer></script>
 
@@ -228,14 +228,14 @@
     </div>
   </header>
 
-  <div class="tool-controls">
+  <div class="tool-controls no-print">
     <div class="segmented">
       <button type="button" id="unit-imperial" class="active">Imperial (lbs)</button>
       <button type="button" id="unit-metric">Metric (kg)</button>
     </div>
   </div>
 
-  <div class="glass type-card" style="margin-bottom: 24px;">
+  <div class="glass type-card no-print" style="margin-bottom: 24px;">
     <div class="role">Calculator Inputs</div>
 
     <div style="display: flex; flex-direction: column; gap: 16px;">
@@ -269,10 +269,6 @@
         <label class="field__label" id="weight-label" for="meat-weight">Weight (lbs)</label>
         <input type="number" id="meat-weight" class="input" placeholder="Enter weight" min="0" step="0.1" value="12">
       </div>
-    </div>
-
-    <div style="margin-top: 24px;">
-      <button id="calculate-btn" class="btn" style="width: 100%;">Calculate Thawing Times</button>
     </div>
   </div>
 
@@ -312,7 +308,7 @@
       &#9888; Critical Seafood Safety: If your seafood is vacuum-sealed, you MUST puncture or remove the packaging completely before thawing in the refrigerator or cold water to eliminate the risk of lethal anaerobic botulism bacteria growth.
     </div>
 
-    <div class="form-actions" style="grid-column: 1 / -1; justify-content: center;">
+    <div class="form-actions no-print" style="grid-column: 1 / -1; justify-content: center;">
       <button type="button" id="copy-link-btn" class="btn btn--ghost" aria-label="Copy link to these numbers">Copy link</button>
       <span id="copy-link-status" role="status" style="font-size: var(--text-xs); color: var(--text-muted); align-self: center;"></span>
     </div>
@@ -332,7 +328,18 @@
     </div>
   </div>
 
-  <div class="glass" style="margin-bottom: 24px; padding: 24px; text-align: center;">
+  <section class="cookbook-bridge" aria-label="Cookbook and free playbooks">
+    <div class="cookbook-bridge__copy">
+      <p class="cookbook-bridge__eyebrow">Cook without rigid recipes</p>
+      <p>Get <strong>Nước Mắm</strong> — the kitchen-math &amp; Vietnamese Pantry Playbook ($3.49), including flavor ratios, pantry notes, and technique breakdowns.</p>
+    </div>
+    <div class="cookbook-bridge__actions">
+      <a class="btn btn--sm" href="/cookbook/">Get the Cookbook &rarr;</a>
+      <a class="bridge-link" href="/recipes/">Or browse our free cook-by-feel playbooks &rarr;</a>
+    </div>
+  </section>
+
+  <div class="glass next-steps-card" style="margin-bottom: 24px; padding: 24px; text-align: center;">
     <h2 style="font-family: var(--font-ui); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: var(--tracking-label); color: var(--muted); margin: 0 0 14px;">Next Steps for Your Cook</h2>
     <div style="display: flex; flex-direction: column; gap: 10px; font-size: 14px;">
       <a id="pipeline-link-brine" href="../brine-calculator/" style="color: var(--accent); text-decoration: none; font-weight: 600;">Thaw complete? Calculate your salt ratio with the Brine Calculator &rarr;</a>
@@ -357,7 +364,7 @@
   </div>
 
   <!-- Explanatory Prose & FAQ Section -->
-  <div class="glass" style="margin-bottom: 24px; padding: 24px; text-align: left;">
+  <div class="glass faq-card" style="margin-bottom: 24px; padding: 24px; text-align: left;">
     <h2 style="font-family: var(--font-display); font-weight: 800; font-size: 20px; letter-spacing: -0.02em; margin-top: 0; margin-bottom: 12px;">How thawing time is calculated</h2>
     <p style="margin-bottom: 12px; line-height: 1.6; color: var(--ink);">Thawing time comes down to two safe methods, and they work at very different speeds. Refrigerator thawing is the slowest but safest — the meat stays below 40°F the entire time, so it never enters the bacterial "danger zone." As a rule of thumb it takes about 24 hours for every 5 pounds, though dense whole birds like turkey run a little slower and lean fish a little faster. Small packages still take a minimum: a full day for poultry, roasts, game, and ground meat, and overnight (12 hours) for steaks, chops, and fish. Cold-water thawing is much quicker — roughly 30 minutes per pound — but the meat must be in a leak-proof bag, fully submerged, with the water changed every 30 minutes to keep it cold. This calculator gives you both estimates side by side, adjusted for the specific protein you choose, so you can pick the method that fits your timeline.</p>
     <p style="margin-bottom: 24px; line-height: 1.6; color: var(--ink);">Speed isn't the only factor — safety sets the real limits. Cold-water thawing demands attention, and for large cuts it can run long enough that the surface drifts into unsafe temperatures before the center is done, which is why the tool steers you back to the refrigerator past a certain size. Vacuum-sealed fish and seafood carry a separate risk: the packaging must be opened before thawing to avoid anaerobic bacteria. Whichever method you use, the food should be cooked promptly once thawed, and counter thawing is never safe. For the full official guidance, see the USDA's <a href="https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/big-thaw-safe-defrosting-methods" target="_blank" rel="noopener" style="color: var(--accent); text-decoration: none; font-weight: 600;">Big Thaw — Safe Defrosting Methods</a>.</p>
@@ -533,7 +540,7 @@
   </div>
 </footer>
 
-<script src="script.js?v=ebd5844d62" defer></script>
+<script src="script.js?v=bbf27ac1b7" defer></script>
 <script src="../kinetic.js?v=f935f39fab" defer></script>
 </body>
 </html>

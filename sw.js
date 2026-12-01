@@ -29,7 +29,7 @@
    ========================================================= */
 (function () {
   'use strict';
-  var CACHE_VERSION = '023fcaac400e';
+  var CACHE_VERSION = '2bd11dc524ad';
   var PAGES = 'jjk-pages-' + CACHE_VERSION;
   var ASSETS = 'jjk-assets-' + CACHE_VERSION;
 
@@ -58,7 +58,7 @@
       "/css/tokens.css?v=e6976ee263",
       "/css/chrome.css?v=04f9a9fc23",
       "/css/tool-bridge.css?v=cb83419ca4",
-      "/css/tool-parts.css?v=ba7a255de3",
+      "/css/tool-parts.css?v=66edb623b2",
       "/css/base.css?v=5a6e1b4cbb",
       "/css/components.css?v=a04d1c5175",
       "/css/site.css?v=cc99430383",
@@ -73,24 +73,24 @@
       "/tools/air-fryer-conversion-calculator/styles.css?v=dcbf1c7597",
       "/tools/air-fryer-conversion-calculator/script.js?v=90b664f695",
       "/tools/brine-calculator/styles.css?v=6358de71a3",
-      "/tools/brine-calculator/script.js?v=7bdfce630c",
-      "/tools/cookware-pan-guide/styles.css?v=31bbf7af9c",
+      "/tools/brine-calculator/script.js?v=8ac62f2a14",
+      "/tools/cookware-pan-guide/styles.css?v=6d73967aa3",
       "/tools/cookware-pan-guide/script.js?v=58772035ba",
-      "/tools/cost-per-serving-calculator/styles.css?v=711502ca09",
-      "/tools/cost-per-serving-calculator/script.js?v=bd8b1af951",
+      "/tools/cost-per-serving-calculator/styles.css?v=b5e5e325c1",
+      "/tools/cost-per-serving-calculator/script.js?v=c6b0a7a5a3",
       "/js/migrate-import.js?v=86a620170f",
       "/tools/dough-hydration-calculator/styles.css?v=44957dba1d",
-      "/tools/dough-hydration-calculator/script.js?v=31d420837e",
+      "/tools/dough-hydration-calculator/script.js?v=e3a8ec753b",
       "/tools/meat-thawing-planner/styles.css?v=16b9158a18",
-      "/tools/meat-thawing-planner/script.js?v=ebd5844d62",
+      "/tools/meat-thawing-planner/script.js?v=bbf27ac1b7",
       "/tools/pan-swap-calculator/styles.css?v=7ce1190d74",
-      "/tools/pan-swap-calculator/script.js?v=8815c3bd16",
+      "/tools/pan-swap-calculator/script.js?v=5a5bdec4ce",
       "/tools/perfect-roast-pull-temp-calculator/styles.css?v=b31def8444",
-      "/tools/perfect-roast-pull-temp-calculator/script.js?v=cdd5318a79",
-      "/tools/recipe-nutrition-calculator/styles.css?v=11414e44c6",
-      "/tools/recipe-nutrition-calculator/script.js?v=77425639b5",
+      "/tools/perfect-roast-pull-temp-calculator/script.js?v=e1852bbac7",
+      "/tools/recipe-nutrition-calculator/styles.css?v=6092df752c",
+      "/tools/recipe-nutrition-calculator/script.js?v=0332aa00e9",
       "/tools/reverse-roasting-calculator/styles.css?v=cd19599f9f",
-      "/tools/reverse-roasting-calculator/script.js?v=c2d0fc5439",
+      "/tools/reverse-roasting-calculator/script.js?v=4f92a95405",
       "/tools/universal-recipe-scaler/styles.css?v=cde9ee5755",
       "/tools/universal-recipe-scaler/script.js?v=aaeeef2f35",
       "/tools/yeast-converter/styles.css?v=4bb2d108eb",

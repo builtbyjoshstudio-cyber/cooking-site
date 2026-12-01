@@ -264,19 +264,38 @@ calculate();
 
 const copyBtn = document.getElementById('copy-btn');
 if (copyBtn) {
+  const flashCopyPanBtn = () => {
+    copyBtn.textContent = 'Copied!';
+    setTimeout(() => {
+      copyBtn.textContent = 'Copy to Clipboard';
+    }, 2000);
+  };
+  const fallbackCopyPan = text => {
+    const ta = document.createElement('textarea');
+    let ok = false;
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    copyBtn.focus();
+    if (ok) flashCopyPanBtn();
+    else if (typeof showCopyLinkStatus === 'function') showCopyLinkStatus("Couldn't copy");
+  };
   copyBtn.addEventListener('click', () => {
     const multi = multiplierOutput.textContent;
     const area = areaOutput.textContent;
     const time = timeOutput.textContent;
     const summary = `Recipe Multiplier: ${multi}. Volume Comparison: ${area}. Note: ${time}`;
-    
-    navigator.clipboard.writeText(summary).then(() => {
-      const origText = copyBtn.textContent;
-      copyBtn.textContent = 'Copied!';
-      setTimeout(() => {
-        copyBtn.textContent = origText;
-      }, 2000);
-    });
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(summary).then(flashCopyPanBtn, () => fallbackCopyPan(summary));
+    } else {
+      fallbackCopyPan(summary);
+    }
   });
 }
 

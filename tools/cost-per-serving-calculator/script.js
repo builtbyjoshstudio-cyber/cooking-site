@@ -292,12 +292,124 @@ function addIngredientRow(preset) {
     container.appendChild(rowEl);
 }
 
+let lastDeletedRow = null;
+let undoRowTimer = null;
+
+function hideUndoToast() {
+    const toast = document.getElementById('undo-toast');
+    if (toast) toast.hidden = true;
+    clearTimeout(undoRowTimer);
+    undoRowTimer = null;
+    lastDeletedRow = null;
+}
+
 function removeIngredientRow(id, element) {
-    ingredients = ingredients.filter(i => i.id !== id);
+    const index = ingredients.findIndex(i => i.id === id);
+    if (index === -1) return;
+    const removed = ingredients[index];
+    const nextSibling = element.nextSibling;
+    const parent = element.parentNode;
+
+    ingredients.splice(index, 1);
     element.remove();
     calculate();
     saveInputs();
+
+    const toast = document.getElementById('undo-toast');
+    const msg = document.getElementById('undo-toast-msg');
+    if (toast && msg) {
+        lastDeletedRow = { item: removed, index, element, parent, nextSibling };
+        msg.textContent = `Removed ${removed.name || 'ingredient'}.`;
+        toast.hidden = false;
+        clearTimeout(undoRowTimer);
+        undoRowTimer = setTimeout(hideUndoToast, 6000);
+    }
 }
+
+document.addEventListener('DOMContentLoaded', () => {
+    const undoBtn = document.getElementById('undo-toast-btn');
+    if (undoBtn) {
+        undoBtn.addEventListener('click', () => {
+            if (!lastDeletedRow) return;
+            const { item, index, element, parent, nextSibling } = lastDeletedRow;
+            const insertAt = Math.min(index, ingredients.length);
+            ingredients.splice(insertAt, 0, item);
+            if (parent) {
+                if (nextSibling && nextSibling.parentNode === parent) {
+                    parent.insertBefore(element, nextSibling);
+                } else {
+                    parent.appendChild(element);
+                }
+            }
+            hideUndoToast();
+            calculate();
+            saveInputs();
+        });
+    }
+
+    const jumpBtn = document.getElementById('mobile-summary-jump');
+    if (jumpBtn) {
+        jumpBtn.addEventListener('click', () => {
+            const target = document.getElementById('cost-results');
+            if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+    }
+
+    const printBtn = document.getElementById('print-breakdown-btn');
+    if (printBtn) {
+        printBtn.addEventListener('click', () => window.print());
+    }
+
+    const copyBtn = document.getElementById('copy-breakdown-btn');
+    const copyStatus = document.getElementById('copy-breakdown-status');
+    let copyTimer = null;
+    if (copyBtn) {
+        const flashCopied = () => {
+            copyBtn.textContent = 'Copied!';
+            if (copyStatus) copyStatus.textContent = '';
+            clearTimeout(copyTimer);
+            copyTimer = setTimeout(() => { copyBtn.textContent = 'Copy cost breakdown'; }, 2000);
+        };
+        const fallbackCopy = (text) => {
+            const ta = document.createElement('textarea');
+            let ok = false;
+            ta.value = text;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+            document.body.removeChild(ta);
+            copyBtn.focus();
+            if (ok) flashCopied();
+            else if (copyStatus) copyStatus.textContent = "Couldn't copy breakdown";
+        };
+        copyBtn.addEventListener('click', () => {
+            const servingsVal = Math.max(1, parseInt(document.getElementById('servings').value) || 4);
+            const wasteVal = parseFloat(document.getElementById('waste').value) || 0;
+            const perServing = document.getElementById('cost-per-serving-output').textContent;
+            const total = document.getElementById('total-cost-output').textContent;
+            const lines = [
+                `Recipe Cost Breakdown (${servingsVal} servings, ${wasteVal}% waste buffer)`,
+                `Cost Per Serving: ${perServing}`,
+                `Total Recipe Cost: ${total}`,
+                '---'
+            ];
+            document.querySelectorAll('#breakdown-list .anatomy-row').forEach(row => {
+                const title = row.querySelector('h2')?.textContent || '';
+                const detail = row.querySelector('.item-breakdown-details')?.textContent.replace(/\s+/g, ' ').trim() || '';
+                if (title) lines.push(`${title}: ${detail}`);
+            });
+            const text = lines.join('\n');
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(flashCopied, () => fallbackCopy(text));
+            } else {
+                fallbackCopy(text);
+            }
+        });
+    }
+});
 
 function calculate() {
     const servingsVal = parseInt(document.getElementById('servings').value) || 4;
@@ -409,6 +521,10 @@ function calculate() {
     
     document.getElementById('total-cost-output').textContent = `$${totalCost.toFixed(2)}`;
     document.getElementById('cost-per-serving-output').textContent = `$${costPerServing.toFixed(2)}`;
+    const mobileSummaryText = document.getElementById('mobile-summary-text');
+    if (mobileSummaryText) {
+        mobileSummaryText.textContent = `$${costPerServing.toFixed(2)} / serving · $${totalCost.toFixed(2)} total`;
+    }
     
     // Render breakdown panel
     const listContainer = document.getElementById('breakdown-list');

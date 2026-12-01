@@ -69,6 +69,8 @@
 }
 
 .delete-row-btn {
+  min-width: 44px;
+  min-height: 44px;
   width: var(--field-height);
   height: var(--field-height);
   border: 1px solid var(--error);

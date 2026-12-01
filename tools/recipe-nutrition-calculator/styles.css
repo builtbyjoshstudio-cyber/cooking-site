@@ -16,6 +16,14 @@
         grid-template-columns: minmax(0, 1fr);
         gap: 20px;
     }
+    .recipe-input-box {
+        min-height: 130px;
+    }
+}
+
+.recipe-input-box {
+    min-height: 180px;
+    line-height: 1.6;
 }
 
 /* ---- Macro Ratio Bar Chart ---- */
@@ -56,6 +64,11 @@
     font-family: var(--font-mono);
 }
 .custom-item-row .remove-btn {
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     background: none;
     border: none;
     color: var(--neg);

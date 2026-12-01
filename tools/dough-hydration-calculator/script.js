@@ -295,6 +295,11 @@ document.addEventListener("DOMContentLoaded", () => {
                 unit: currentUnit === 'g' ? 'metric' : 'imperial'
             });
         }
+
+        const mobileSummaryText = document.getElementById("mobile-summary-text");
+        if (mobileSummaryText) {
+            mobileSummaryText.textContent = `${hydration}% · ${formatVal(flourMass, decimals)}${unitSuffix} flour · ${formatVal(waterMass, decimals)}${unitSuffix} water`;
+        }
     }
 
     function formatVal(val, decimals) {
@@ -367,6 +372,57 @@ document.addEventListener("DOMContentLoaded", () => {
             fallbackCopyLink(url);
         }
     });
+
+    const mobileSummaryJump = document.getElementById("mobile-summary-jump");
+    if (mobileSummaryJump) {
+        mobileSummaryJump.addEventListener("click", () => {
+            const target = document.getElementById("dough-results");
+            if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+    }
+
+    const copyFormulaBtn = document.getElementById("copy-formula-btn");
+    if (copyFormulaBtn) {
+        const flashFormulaBtn = () => {
+            copyFormulaBtn.textContent = "Copied!";
+            setTimeout(() => { copyFormulaBtn.textContent = "Copy baker's weights"; }, 2000);
+        };
+        const fallbackCopyFormula = text => {
+            const ta = document.createElement("textarea");
+            let ok = false;
+            ta.value = text;
+            ta.setAttribute("readonly", "");
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+            document.body.removeChild(ta);
+            copyFormulaBtn.focus();
+            if (ok) flashFormulaBtn();
+            else showCopyLinkStatus("Couldn't copy baker's weights");
+        };
+        copyFormulaBtn.addEventListener("click", () => {
+            const flourName = flourType.options[flourType.selectedIndex].text;
+            const lines = [
+                `Dough Formula (${flourName}, ${hydrationBubble.textContent} hydration)`,
+                `Total Yield: ${totalYieldOutput.textContent}`,
+                `Flour (100%): ${flourOutput.textContent}`,
+                `Water (${waterPctLabel.textContent}): ${waterOutput.textContent}`,
+                `Salt (2%): ${saltOutput.textContent}`
+            ];
+            const yeastRow = yeastOutput.closest(".anatomy-row");
+            if (!yeastRow || yeastRow.style.display !== "none") {
+                lines.push(`${yeastLabel.textContent} (1%): ${yeastOutput.textContent}`);
+            }
+            const text = lines.join("\n");
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(flashFormulaBtn, () => fallbackCopyFormula(text));
+            } else {
+                fallbackCopyFormula(text);
+            }
+        });
+    }
 
     // URL Parameter Ingestion
     function parseUrlParameters() {

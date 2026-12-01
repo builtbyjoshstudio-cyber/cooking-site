@@ -165,7 +165,7 @@
 <link rel="stylesheet" href="/css/tokens.css?v=e6976ee263">
 <link rel="stylesheet" href="/css/chrome.css?v=04f9a9fc23">
 <link rel="stylesheet" href="/css/tool-bridge.css?v=cb83419ca4">
-<link rel="stylesheet" href="/css/tool-parts.css?v=ba7a255de3">
+<link rel="stylesheet" href="/css/tool-parts.css?v=66edb623b2">
 <script src="/js/theme.js?v=3421720062"></script>
 <script src="/js/nav.js?v=a16bc0e1ce" defer></script>
 
@@ -218,22 +218,20 @@
     </div>
   </header>
 
-  <div class="tool-controls">
-    <div class="segmented">
+  <div class="tool-controls no-print">
+    <div class="segmented" role="group" aria-label="Brine type">
       <button type="button" id="brine-type-wet" class="active">Wet Brine</button>
       <button type="button" id="brine-type-dry">Dry Brine</button>
     </div>
-    <div class="segmented">
-      <button type="button" id="unit-imperial" class="active">Pounds (lbs)</button>
-      <button type="button" id="unit-metric">Kilograms (kg)</button>
-    </div>
-    <div class="segmented">
-      <button type="button" id="volume-unit-imperial" class="active">Imperial</button>
-      <button type="button" id="volume-unit-metric">Metric</button>
+    <div class="segmented" role="group" aria-label="Unit system">
+      <button type="button" id="unit-imperial" class="active">US (lbs / qt)</button>
+      <button type="button" id="unit-metric">Metric (kg / L)</button>
     </div>
   </div>
 
-  <div class="glass type-card" style="margin-bottom: 24px;">
+  <div class="tool-split">
+  <div class="no-print">
+  <div class="glass type-card" style="margin-bottom: 0;">
     <div class="role">Brine Inputs</div>
 
     <div style="display: flex; flex-direction: column; gap: 16px;">
@@ -268,12 +266,12 @@
         <input type="number" id="meat-weight" class="input" value="10" step="0.1" min="0.1">
       </div>
 
-      <div id="turkey-helper-container" class="choice" style="display: none; margin-top: -8px;">
-        <input type="checkbox" id="turkey-helper-toggle">
-        <div style="display: flex; flex-direction: column; gap: 4px;">
-          <label for="turkey-helper-toggle">Is this a whole turkey?</label>
-          <div id="turkey-helper-note" class="alert alert--warning" style="display: none;">Chef's Tip: Subtract 1.5 lbs from your package weight to account for the neck and giblets before entering the weight above.</div>
-        </div>
+      <div id="turkey-helper-container" style="display: none; flex-direction: column; gap: 6px; margin-top: -8px;">
+        <label class="choice" for="turkey-helper-toggle">
+          <input type="checkbox" id="turkey-helper-toggle">
+          <span>Is this a whole turkey?</span>
+        </label>
+        <div id="turkey-helper-note" class="alert alert--warning" style="display: none;">Chef's Tip: Subtract 1.5 lbs from your package weight to account for the neck and giblets before entering the weight above.</div>
       </div>
 
       <div class="field">
@@ -304,18 +302,20 @@
         </select>
       </div>
 
-      <div class="choice" style="margin-top: 8px;">
+      <label class="choice" for="include-sugar" style="margin-top: 4px;">
         <input type="checkbox" id="include-sugar">
-        <label for="include-sugar">Include Sugar (Balances saltiness)</label>
-      </div>
-    </div>
-
-    <div style="margin-top: 24px;">
-      <button id="calculate-btn" class="btn" style="width: 100%;">Calculate Brine</button>
+        <span>Include Sugar (Balances saltiness)</span>
+      </label>
     </div>
   </div>
 
-  <div class="results" style="margin-bottom: 24px;">
+  <div id="mobile-summary-bar" class="mobile-summary-bar" role="region" aria-label="Live brine summary">
+    <span id="mobile-summary-text" class="mobile-summary-bar__text">Brine ratio ready</span>
+    <button type="button" id="mobile-summary-jump" class="btn btn--sm btn--ghost">Recipe &darr;</button>
+  </div>
+  </div>
+
+  <div id="brine-results" class="results" style="margin-bottom: 0;">
     <div class="results__hero" style="justify-items: center; gap: 24px; text-align: center;">
       <div>
         <div class="lbl" style="margin-bottom: 8px;">Salt Required</div>
@@ -352,20 +352,20 @@
       </div>
     </div>
 
-    <div id="timer-container" style="display: none; margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--line); text-align: center;">
+    <div id="timer-container" class="no-print" style="display: none; margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--line); text-align: center;">
       <div style="font-family: var(--font-ui); font-weight:600; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: var(--tracking-label); margin-bottom: 8px;">Active Brine Timer</div>
       <div id="live-timer-display" class="num" style="font-size: var(--text-3xl);">00:00:00</div>
-      <button id="stop-timer-btn" class="btn btn--danger" style="margin-top: 14px;">Stop Timer</button>
+      <button type="button" id="stop-timer-btn" class="btn btn--danger" style="margin-top: 14px;">Stop Timer</button>
     </div>
 
-    <div style="position: relative; margin-top: 24px; display: flex; justify-content: center; width: 100%; gap: 12px; flex-wrap: wrap;">
-      <button id="start-timer-btn" class="btn">Start Brining Timer</button>
-      <button id="copy-btn" class="btn btn--ghost">Copy to Clipboard</button>
+    <div class="no-print" style="position: relative; margin-top: 24px; display: flex; justify-content: center; width: 100%; gap: 12px; flex-wrap: wrap;">
+      <button type="button" id="start-timer-btn" class="btn">Start Brining Timer</button>
+      <button type="button" id="copy-btn" class="btn btn--ghost">Copy to Clipboard</button>
       <button type="button" id="copy-link-btn" class="btn btn--ghost" aria-label="Copy link to these numbers">Copy link</button>
       <span id="copy-link-status" role="status" style="position: absolute; top: 100%; left: 0; right: 0; font-family: var(--font-mono); font-size: 12px; line-height: 2; color: var(--muted); text-align: center;"></span>
     </div>
 
-    <div style="margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line); text-align: center;">
+    <div class="next-steps-card" style="margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line); text-align: center;">
       <h2 style="font-family: var(--font-ui); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: var(--tracking-label); color: var(--muted); margin: 0 0 14px;">Next Steps for Your Cook</h2>
       <div style="display: flex; flex-direction: column; gap: 10px; font-size: 14px;">
         <a id="pipeline-link-thawing" href="../meat-thawing-planner/" style="color: var(--accent); text-decoration: none; font-weight: 600;">Need to thaw it first? Use the Meat Thawing Planner &rarr;</a>
@@ -373,6 +373,18 @@
       </div>
     </div>
   </div>
+  </div>
+
+  <section class="cookbook-bridge" aria-label="Cookbook and free playbooks">
+    <div class="cookbook-bridge__copy">
+      <p class="cookbook-bridge__eyebrow">Cook without rigid recipes</p>
+      <p>Get <strong>Nước Mắm</strong> — the kitchen-math &amp; Vietnamese Pantry Playbook ($3.49), including flavor ratios, pantry notes, and technique breakdowns.</p>
+    </div>
+    <div class="cookbook-bridge__actions">
+      <a class="btn btn--sm" href="/cookbook/">Get the Cookbook &rarr;</a>
+      <a class="bridge-link" href="/recipes/">Or browse our free cook-by-feel playbooks &rarr;</a>
+    </div>
+  </section>
 
   <!-- AT A GLANCE (P2-c) -->
   <div class="glass glance glance--flush">
@@ -391,7 +403,7 @@
   </div>
 
   <!-- Explanatory Prose & FAQ Section -->
-  <div class="glass" style="margin-bottom: 24px; padding: 24px; text-align: left;">
+  <div class="glass faq-card" style="margin-bottom: 24px; padding: 24px; text-align: left;">
     <h2 style="font-family: var(--font-display); font-weight: 800; font-size: 20px; letter-spacing: -0.02em; margin-top: 0; margin-bottom: 12px;">Why brining works</h2>
     <p style="margin-bottom: 12px; line-height: 1.6; color: var(--ink);">Brining seasons meat all the way through and helps it hold on to moisture during cooking, so a lean turkey breast or pork chop comes out juicier and more evenly seasoned. A wet brine submerges the meat in saltwater; a dry brine rubs salt directly onto the surface and lets it draw moisture in over time.</p>
     <p style="margin-bottom: 24px; line-height: 1.6; color: var(--ink);">Both rely on getting the salt ratio right for the weight of meat — too little does nothing, too much makes it inedibly salty. This calculator works out the salt, water, and optional sugar for your protein and weight, and adjusts for the fact that different salt brands have very different densities by volume.</p>
@@ -557,7 +569,7 @@
 </footer>
 
 <script src="../ingredients-db.js?v=dd06fee0fc"></script>
-<script src="script.js?v=7bdfce630c" defer></script>
+<script src="script.js?v=8ac62f2a14" defer></script>
 <script src="../kinetic.js?v=f935f39fab" defer></script>
 </body>
 </html>

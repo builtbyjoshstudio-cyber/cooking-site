@@ -137,11 +137,11 @@
 <link rel="stylesheet" href="/css/studio/tokens.css?v=f58e0d92c0">
 <link rel="stylesheet" href="/css/studio/components.css?v=09a4d9f402">
 <link rel="stylesheet" href="/css/studio/tools.css?v=76acb59400">
-<link rel="stylesheet" href="styles.css?v=11414e44c6">
+<link rel="stylesheet" href="styles.css?v=6092df752c">
 <link rel="stylesheet" href="/css/tokens.css?v=e6976ee263">
 <link rel="stylesheet" href="/css/chrome.css?v=04f9a9fc23">
 <link rel="stylesheet" href="/css/tool-bridge.css?v=cb83419ca4">
-<link rel="stylesheet" href="/css/tool-parts.css?v=ba7a255de3">
+<link rel="stylesheet" href="/css/tool-parts.css?v=66edb623b2">
 <script src="/js/theme.js?v=3421720062"></script>
 <script src="/js/nav.js?v=a16bc0e1ce" defer></script>
 
@@ -194,7 +194,7 @@
     </div>
   </header>
 
-  <div class="alert alert--warning" style="margin-bottom: 24px;">
+  <div class="alert alert--warning no-print" style="margin-bottom: 24px;">
     <span class="ix" aria-hidden="true">⚠️</span>
     <p><b class="alert__title">Estimated Nutrition:</b> Calculations are estimates based on standard databases. Variances in ingredient brands, preparation (raw vs. cooked) states, and cooking moisture loss will impact final nutritional densities.</p>
   </div>
@@ -202,13 +202,13 @@
   <div class="recipe-workarea">
     
     <!-- LEFT PANEL: INPUTS -->
-    <div class="input-side">
+    <div class="input-side no-print">
       
       <!-- Text Area Card -->
       <div class="glass type-card" style="margin-bottom: 24px; padding: 20px;">
         <div class="role" style="margin-bottom: 12px;" id="recipe-input-label">Paste Ingredients</div>
         <p id="example-note" class="field__hint" style="margin: 0 0 12px;">Example loaded: pancakes for four. Edit any line, or clear it and paste your own recipe.</p>
-        <textarea id="recipe-input" aria-labelledby="recipe-input-label" class="textarea" style="min-height: 180px; line-height: 1.6;" placeholder="Paste your recipe here (one item per line). E.g.&#10;500g chicken breast raw&#10;200g jasmine rice cooked&#10;1 tbsp olive oil"></textarea>
+        <textarea id="recipe-input" aria-labelledby="recipe-input-label" class="textarea recipe-input-box" placeholder="Paste your recipe here (one item per line). E.g.&#10;500g chicken breast raw&#10;200g jasmine rice cooked&#10;1 tbsp olive oil"></textarea>
         <div style="margin-top: 10px; text-align: right;">
           <button type="button" id="clear-recipe-btn" class="btn btn--ghost btn--sm">Clear ingredients</button>
         </div>
@@ -299,10 +299,15 @@
           <ul id="unmatched-list" style="padding-left: 18px; font-size: 13px; line-height: 1.5; color: var(--muted); margin: 0;"></ul>
         </div>
       </div>
+
+      <div id="mobile-summary-bar" class="mobile-summary-bar" role="region" aria-label="Live nutrition summary">
+        <span id="mobile-summary-text" class="mobile-summary-bar__text">335 kcal / serving</span>
+        <button type="button" id="mobile-summary-jump" class="btn btn--sm btn--ghost">Full macros &darr;</button>
+      </div>
     </div>
     
     <!-- RIGHT PANEL: OUTPUTS -->
-    <div class="output-side">
+    <div id="nutrition-output" class="output-side">
       
       <!-- Summarized Stats & Macro Calorie Splits -->
       <div class="results" style="margin-bottom: 24px; gap: var(--space-4);">
@@ -393,10 +398,32 @@
         </div>
       </div>
 
+      <div class="no-print" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; align-items: center;">
+        <button type="button" id="copy-nutrition-btn" class="btn btn--ghost">Copy nutrition summary</button>
+        <button type="button" id="print-nutrition-btn" class="btn btn--ghost">Print sheet</button>
+        <span id="copy-nutrition-status" role="status" style="font-size: var(--text-xs); color: var(--text-muted);"></span>
+      </div>
+
     </div>
   </div>
 
-  <div class="glass" style="margin-bottom: 24px; padding: 24px; text-align: center;">
+  <div id="undo-toast" class="undo-toast" role="status" aria-live="polite" hidden>
+    <span id="undo-toast-msg"></span>
+    <button type="button" id="undo-toast-btn" class="btn btn--sm">Undo</button>
+  </div>
+
+  <section class="cookbook-bridge" aria-label="Cookbook and free playbooks">
+    <div class="cookbook-bridge__copy">
+      <p class="cookbook-bridge__eyebrow">Cook without rigid recipes</p>
+      <p>Get <strong>Nước Mắm</strong> — the kitchen-math &amp; Vietnamese Pantry Playbook ($3.49), including flavor ratios, pantry notes, and technique breakdowns.</p>
+    </div>
+    <div class="cookbook-bridge__actions">
+      <a class="btn btn--sm" href="/cookbook/">Get the Cookbook &rarr;</a>
+      <a class="bridge-link" href="/recipes/">Or browse our free cook-by-feel playbooks &rarr;</a>
+    </div>
+  </section>
+
+  <div class="glass next-steps-card" style="margin-bottom: 24px; padding: 24px; text-align: center;">
     <h3 style="font-family: var(--font-ui); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: var(--tracking-label); color: var(--muted); margin: 0 0 14px;">Next Steps for Your Cook</h3>
     <div style="display: flex; flex-direction: column; gap: 10px; font-size: 14px;">
       <a id="pipeline-link-scaler" href="../universal-recipe-scaler/" style="color: var(--accent); text-decoration: none; font-weight: 600;">Want to convert weights or change portions? Use the Universal Recipe Scaler &rarr;</a>
@@ -421,7 +448,7 @@
   </div>
 
   <!-- Explanatory Prose & FAQ Section -->
-  <div class="glass" style="margin-bottom: 24px; padding: 24px; text-align: left;">
+  <div class="glass faq-card" style="margin-bottom: 24px; padding: 24px; text-align: left;">
     <h2 style="font-family: var(--font-display); font-weight: 800; font-size: 20px; letter-spacing: -0.02em; margin-top: 0; margin-bottom: 12px;">Understanding recipe macro estimations</h2>
     <p style="margin-bottom: 12px; line-height: 1.6; color: var(--ink);">Calculating recipe nutrition is an essential tool for meal prepping and recipe formulation, but it's important to treat the outputs as estimates. Whole foods vary significantly in calorie density depending on soil conditions, climate, brand processing variations, and moisture level changes during cooking. For example, raw grains double or triple in weight when cooked because they absorb water, which has zero calories but dilutes the nutrient density per gram.</p>
     <p style="margin-bottom: 24px; line-height: 1.6; color: var(--ink);">To ensure the best possible calculations, always specify whether you are measuring dry ingredients or cooked ingredients (such as dry rice vs cooked rice), and make sure that you parse line weights correctly. Unmatched items should be manually entered using custom inputs to capture brand-specific nutrition labels correctly.</p>
@@ -548,7 +575,7 @@
 </footer>
 
 <script src="../ingredients-db.js?v=dd06fee0fc"></script>
-<script src="script.js?v=77425639b5" defer></script>
+<script src="script.js?v=0332aa00e9" defer></script>
 <script src="../kinetic.js?v=f935f39fab" defer></script>
 <script src="/js/migrate-import.js?v=86a620170f" defer></script>
 </body>

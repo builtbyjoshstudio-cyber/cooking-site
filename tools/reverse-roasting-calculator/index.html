@@ -43,7 +43,7 @@
 <link rel="stylesheet" href="/css/tokens.css?v=e6976ee263">
 <link rel="stylesheet" href="/css/chrome.css?v=04f9a9fc23">
 <link rel="stylesheet" href="/css/tool-bridge.css?v=cb83419ca4">
-<link rel="stylesheet" href="/css/tool-parts.css?v=ba7a255de3">
+<link rel="stylesheet" href="/css/tool-parts.css?v=66edb623b2">
 <script src="/js/theme.js?v=3421720062"></script>
 <script src="/js/nav.js?v=a16bc0e1ce" defer></script>
     <script type="application/ld+json">
@@ -225,14 +225,15 @@
             </div>
         </header>
 
-        <div class="tool-controls">
+        <div class="tool-controls no-print">
             <div class="segmented">
                 <button type="button" id="unit-imperial" class="active">Imperial (lbs)</button>
                 <button type="button" id="unit-metric">Metric (kg)</button>
             </div>
         </div>
 
-        <div class="controls-card glass-panel" style="margin-bottom: 24px;">
+        <div class="tool-split">
+        <div class="controls-card glass-panel no-print" style="margin-bottom: 0;">
             <div class="field">
                 <label class="field__label" for="protein-type">Meat Selection</label>
                 <select id="protein-type" name="proteinType" class="select">
@@ -271,26 +272,36 @@
                 <label class="field__label" for="target-time">Target Dinner Time</label>
                 <input type="time" id="target-time" class="input" value="18:00">
             </div>
-
-            <button id="generate-btn" class="btn" style="width: 100%; margin-top: 4px;">Generate Timeline</button>
         </div>
 
         <div class="results">
             <h2 class="results__title">Your Roasting Timeline</h2>
             <ul id="timeline-output" class="timeline-list">
-                <li class="placeholder-text">Enter your details and click Generate to see your timeline.</li>
+                <li class="placeholder-text">Loading default timeline...</li>
             </ul>
-            <div class="action-buttons" style="flex-wrap: wrap;">
-                <button id="copy-btn" class="btn btn--ghost">Copy to Clipboard</button>
+            <div class="action-buttons no-print" style="flex-wrap: wrap;">
+                <button type="button" id="copy-btn" class="btn btn--ghost">Copy to Clipboard</button>
                 <button type="button" id="copy-link-btn" class="btn btn--ghost" aria-label="Copy link to these numbers">Copy link</button>
                 <span id="copy-link-status" role="status" style="font-size: var(--text-xs); color: var(--text-muted); align-self: center;"></span>
             </div>
         </div>
+        </div>
 
-        <p class="disclaimer" style="margin-bottom: 0;">Disclaimer: These timelines are estimated guidelines. Actual cooking times vary significantly based on oven calibration, starting meat temperature, and resting environment. For food safety, always verify the final internal temperature of the meat with a calibrated digital thermometer before serving.</p>
-        <p class="disclaimer" style="margin-top: 6px; margin-bottom: 0.5rem;">These tools provide estimates for planning purposes. Always use a food thermometer to confirm doneness, and follow current USDA food-safety guidance for cooking, thawing, and storing food.</p>
+        <section class="cookbook-bridge" aria-label="Cookbook and free playbooks">
+            <div class="cookbook-bridge__copy">
+                <p class="cookbook-bridge__eyebrow">Cook without rigid recipes</p>
+                <p>Get <strong>Nước Mắm</strong> — the kitchen-math &amp; Vietnamese Pantry Playbook ($3.49), including flavor ratios, pantry notes, and technique breakdowns.</p>
+            </div>
+            <div class="cookbook-bridge__actions">
+                <a class="btn btn--sm" href="/cookbook/">Get the Cookbook &rarr;</a>
+                <a class="bridge-link" href="/recipes/">Or browse our free cook-by-feel playbooks &rarr;</a>
+            </div>
+        </section>
 
-        <div class="glass" style="margin-bottom: 24px; padding: 24px; text-align: center;">
+        <p class="disclaimer no-print" style="margin-bottom: 0;">Disclaimer: These timelines are estimated guidelines. Actual cooking times vary significantly based on oven calibration, starting meat temperature, and resting environment. For food safety, always verify the final internal temperature of the meat with a calibrated digital thermometer before serving.</p>
+        <p class="disclaimer no-print" style="margin-top: 6px; margin-bottom: 0.5rem;">These tools provide estimates for planning purposes. Always use a food thermometer to confirm doneness, and follow current USDA food-safety guidance for cooking, thawing, and storing food.</p>
+
+        <div class="glass next-steps-card" style="margin-bottom: 24px; padding: 24px; text-align: center;">
             <h3 style="font-family: var(--font-ui); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: var(--tracking-label); color: var(--muted); margin: 0 0 14px;">Next Steps for Your Cook</h3>
             <div style="display: flex; flex-direction: column; gap: 10px; font-size: 14px;">
                 <a id="pipeline-link-pulltemp" href="../perfect-roast-pull-temp-calculator/" style="color: var(--accent); text-decoration: none; font-weight: 600;">Want the exact temperature to pull at? Use the Perfect Roast Pull Temp Calculator &rarr;</a>
@@ -316,7 +327,7 @@
   </div>
 
         <!-- Explanatory Prose & FAQ Section -->
-        <div class="glass" style="margin-bottom: 24px; padding: 24px; text-align: left;">
+        <div class="glass faq-card" style="margin-bottom: 24px; padding: 24px; text-align: left;">
     <h2 style="font-family: var(--font-display); font-weight: 800; font-size: 20px; letter-spacing: -0.02em; margin-top: 0; margin-bottom: 12px;">How to plan your cooking timeline backward</h2>
     <p style="margin-bottom: 12px; line-height: 1.6; color: var(--ink);">Most cooking guidance tells you how long something takes — but the question that actually matters at dinnertime is the reverse: what time do I need to start so it's ready when I want to eat? This tool works backward from your target serve time. You enter the meat, its weight, and when you want to sit down, and it builds a chronological schedule — when to preheat, when the meat goes in, when to pull it, and how long it rests — so everything lands on time.</p>
     <p style="margin-bottom: 24px; line-height: 1.6; color: var(--ink);">The timeline accounts for the parts people forget: oven preheat, the temperature drop and recovery when cold meat goes in, and the resting window after it comes out, when the meat keeps cooking and the juices redistribute. Larger cuts need a longer runway, and skipping the rest is the most common way a well-cooked roast still ends up dry on the plate. Always confirm doneness with a calibrated thermometer and follow USDA minimum safe temperatures for poultry, pork, and ground meat.</p>
@@ -505,7 +516,7 @@
   </div>
 </footer>
 
-    <script src="script.js?v=c2d0fc5439" defer></script>
+    <script src="script.js?v=4f92a95405" defer></script>
     <script src="../kinetic.js?v=f935f39fab" defer></script>
 </body>
 </html>
