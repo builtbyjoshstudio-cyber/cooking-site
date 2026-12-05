@@ -109,6 +109,24 @@
     }
   });
 
+  // -- 1a. Kitchen Reference print clicks to Etsy (/prints/ pages). The links carry
+  //        data-print-slug: the print's slug, or 'shop' for the shop / bundle link.
+  //        etsy_click above fires for the same click; this one names the print.
+  document.addEventListener('click', function (e) {
+    const link = e.target.closest('a[data-print-slug]');
+    if (!link || !link.href) return;
+    if (link.href.indexOf('etsy.com') === -1) return;
+    if (typeof gtag === 'function') {
+      gtag('event', 'print_etsy_click', {
+        print_slug: link.getAttribute('data-print-slug'),
+        link_url: link.href,
+        link_text: (link.innerText || '').trim().substring(0, 100),
+        outbound: true,
+        transport_type: 'beacon'
+      });
+    }
+  });
+
   // -- 1b. Redbubble outbound clicks (same pattern; RB's own GA hookup is dead
   //        Universal Analytics, so our side of the funnel is the measurable side)
   document.addEventListener('click', function (e) {
