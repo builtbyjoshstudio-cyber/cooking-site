@@ -29,7 +29,7 @@
    ========================================================= */
 (function () {
   'use strict';
-  var CACHE_VERSION = '1c2ea52df350';
+  var CACHE_VERSION = '388bb510b5cd';
   var PAGES = 'jjk-pages-' + CACHE_VERSION;
   var ASSETS = 'jjk-assets-' + CACHE_VERSION;
 
@@ -61,7 +61,7 @@
       "/css/tool-parts.css?v=66edb623b2",
       "/css/base.css?v=5a6e1b4cbb",
       "/css/components.css?v=a04d1c5175",
-      "/css/site.css?v=cc99430383",
+      "/css/site.css?v=794838ad6b",
       "/css/studio/tokens.css?v=f58e0d92c0",
       "/css/studio/components.css?v=09a4d9f402",
       "/css/studio/tools.css?v=76acb59400",

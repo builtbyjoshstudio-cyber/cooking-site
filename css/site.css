@@ -681,6 +681,64 @@
   font: 400 var(--text-sm)/1.55 var(--font-sans);
   color: var(--text);
 }
+.recipe-gear__direct {
+  margin-top: var(--space-2);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--hairline);
+  display: grid;
+  gap: var(--space-3);
+}
+.recipe-gear__subhead {
+  margin: 0;
+  font: 700 var(--text-xs)/1.2 var(--font-sans);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+.gear-box {
+  margin: 2em 0;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  display: grid;
+  gap: var(--space-3);
+}
+.article .prose .gear-box h2,
+.gear-box h2 {
+  margin: 0;
+  font-size: var(--text-xl);
+}
+.article .prose .gear-box ul,
+.gear-box ul {
+  margin: 0;
+  padding-left: 1.25em;
+  display: grid;
+  gap: var(--space-2);
+  font: 400 var(--text-base)/1.55 var(--font-serif);
+  color: var(--text-serif);
+}
+.article .prose .gear-box li + li,
+.gear-box li + li {
+  margin-top: 0;
+}
+.article .prose .gear-box p.affiliate-note,
+.recipe-gear p.affiliate-note,
+.affiliate-note {
+  margin: 0;
+  font: 400 var(--text-xs)/1.55 var(--font-sans);
+  color: var(--text-muted);
+}
+.article .prose .gear-box p.gear-box__fallback,
+.recipe-gear p.gear-box__fallback,
+.gear-box__fallback {
+  margin: var(--space-1) 0 0;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--hairline);
+  font: 400 var(--text-sm)/1.55 var(--font-sans);
+  color: var(--text-muted);
+}
 
 .recipe-page :is(a.related-post-card, a.btn, .btn) { text-decoration: none; }
 .recipe-page .related-posts-label { font-size: var(--text-xl); margin: 0 0 var(--space-5); }
@@ -703,7 +761,7 @@
 
 @media print {
   .site-header, .site-footer, .skip-link, .breadcrumb,
-  .recipe-actions, .recipe-video, .recipe-gear,
+  .recipe-actions, .recipe-video, .recipe-gear, .recipe-section--gear, .gear-box,
   .recipe-bridge, .related-posts, .author-bio, .cta-band,
   .recipe-board-photo, .recipe-process-photo {
     display: none !important;
@@ -747,7 +805,7 @@
    PANELS (kit v2.3) — the site's own cards and panels read the --panel-*
    tokens like the kit's .card / .results / .buy-box. Only rust differs.
    ========================================================================== */
-:is(.article-sidebar-sticky, .inline-cta, .cta-band, .series, .part-card, .home-recipes, .home-recipe-card, .recipe-spec-bar, .recipe-board, .recipe-cues, .recipe-gear, .recipe-bridge) {
+:is(.article-sidebar-sticky, .inline-cta, .cta-band, .series, .part-card, .home-recipes, .home-recipe-card, .recipe-spec-bar, .recipe-board, .recipe-cues, .recipe-gear, .recipe-bridge, .gear-box) {
   --bg: var(--panel-bg);
   --surface: var(--panel-surface);
   --surface-2: var(--panel-surface-2);
