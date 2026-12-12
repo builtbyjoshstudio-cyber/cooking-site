@@ -18,6 +18,7 @@
 <meta name="description" content="No-talking home cooking and scratch baking from Josh &amp; Jordan&#x27;s Kitchen. Josh cooks savory meals by feel with no measuring cups; Jordan runs the oven. Tight Method Cuts, Uncut Real-Time Cooks, kitchen tools, and recipes.">
 <meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <link rel="canonical" href="https://cooking.builtbyjoshstudio.com/">
+<link rel="alternate" type="text/plain" href="/llms.txt">
 <meta property="og:title" content="Josh &amp; Jordan&#x27;s Kitchen — Real-Time Cooks, Tools &amp; Recipes">
 <meta property="og:description" content="No-talking home cooking and scratch baking from Josh &amp; Jordan&#x27;s Kitchen. Josh cooks savory meals by feel with no measuring cups; Jordan runs the oven. Tight Method Cuts, Uncut Real-Time Cooks, kitchen tools, and recipes.">
 <meta property="og:type" content="website">
@@ -49,15 +50,88 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "Josh & Jordan's Kitchen",
-  "url": "https://cooking.builtbyjoshstudio.com/",
-  "publisher": {
-    "@type": "Organization",
-    "@id": "https://builtbyjoshstudio.com/#organization",
-    "name": "Built by Josh Studio LLC",
-    "url": "https://builtbyjoshstudio.com"
-  }
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://builtbyjoshstudio.com/#organization",
+      "name": "Built by Josh Studio LLC",
+      "legalName": "Built by Josh Studio LLC",
+      "alternateName": [
+        "BBJ Studio",
+        "Built by Josh Studio"
+      ],
+      "url": "https://builtbyjoshstudio.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://builtbyjoshstudio.com/images/logo/logo.webp",
+        "width": 512,
+        "height": 512
+      },
+      "email": "mailto:support@builtbyjoshstudio.com",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "email": "support@builtbyjoshstudio.com",
+        "contactType": "customer support",
+        "areaServed": "Worldwide",
+        "availableLanguage": "English"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressRegion": "KS",
+        "addressCountry": "US"
+      },
+      "identifier": [
+        {
+          "@type": "PropertyValue",
+          "propertyID": "Kansas Business ID",
+          "value": "10076138"
+        }
+      ],
+      "founder": {
+        "@id": "https://builtbyjoshstudio.com/about.html#josh"
+      },
+      "sameAs": [
+        "https://linktr.ee/builtbyjoshstudio",
+        "https://www.youtube.com/@TalesofInkShadowsStudio",
+        "https://www.youtube.com/@joshandjordanskitchen",
+        "https://tynkrtoolsandco.etsy.com",
+        "https://www.etsy.com/shop/BuiltByJoshStudio",
+        "https://builtbyjoshstudio.etsy.com",
+        "https://www.redbubble.com/people/BBJStudio/shop"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://builtbyjoshstudio.com/about.html#josh",
+      "name": "Josh Tran",
+      "url": "https://builtbyjoshstudio.com/about.html",
+      "sameAs": [
+        "https://www.youtube.com/@joshandjordanskitchen"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://cooking.builtbyjoshstudio.com/#website",
+      "name": "Josh & Jordan's Kitchen",
+      "url": "https://cooking.builtbyjoshstudio.com/",
+      "publisher": {
+        "@id": "https://builtbyjoshstudio.com/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://cooking.builtbyjoshstudio.com/#webpage",
+      "url": "https://cooking.builtbyjoshstudio.com/",
+      "name": "Josh & Jordan's Kitchen — Real-Time Cooks, Tools & Recipes",
+      "description": "No-talking home cooking and scratch baking from Josh & Jordan's Kitchen. Josh cooks savory meals by feel with no measuring cups; Jordan runs the oven. Tight Method Cuts, Uncut Real-Time Cooks, kitchen tools, and recipes.",
+      "isPartOf": {
+        "@id": "https://cooking.builtbyjoshstudio.com/#website"
+      },
+      "about": {
+        "@id": "https://builtbyjoshstudio.com/#organization"
+      }
+    }
+  ]
 }
 </script>
 </head>
