@@ -29,7 +29,7 @@
    ========================================================= */
 (function () {
   'use strict';
-  var CACHE_VERSION = 'bca8c89b84b4';
+  var CACHE_VERSION = '0510be5de332';
   var PAGES = 'jjk-pages-' + CACHE_VERSION;
   var ASSETS = 'jjk-assets-' + CACHE_VERSION;
 
@@ -71,7 +71,7 @@
       "/tools/ingredients-db.js?v=dd06fee0fc",
       "/icons/icon-192.png",
       "/tools/air-fryer-conversion-calculator/styles.css?v=dcbf1c7597",
-      "/css/prints.css?v=d267d7835a",
+      "/css/prints.css?v=787715e692",
       "/tools/air-fryer-conversion-calculator/script.js?v=90b664f695",
       "/tools/brine-calculator/styles.css?v=6358de71a3",
       "/tools/brine-calculator/script.js?v=8ac62f2a14",
