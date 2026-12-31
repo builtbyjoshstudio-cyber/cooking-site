@@ -113,4 +113,27 @@
       });
     }
   });
+
+  // -- 1e. Fourthwall outbound clicks (product pages, no add_to_cart) --------
+  document.addEventListener('click', function (e) {
+    const link = e.target.closest('a');
+    if (!link || !link.href) return;
+    if (link.href.indexOf('fourthwall.com') === -1) return;
+    if (typeof gtag !== 'function') return;
+    const m = link.href.match(/fourthwall\.com\/(?:products|collections)\/([\w-]+)/);
+    const itemName = link.getAttribute('data-item-name') || '';
+    const value = parseFloat(link.getAttribute('data-item-price') || '0') || 0;
+    gtag('event', 'fourthwall_click', {
+      link_url: link.href,
+      link_domain: 'fourthwall.com',
+      product_slug: m ? m[1] : '',
+      item_name: itemName,
+      value: value,
+      currency: 'USD',
+      source_page: window.location.pathname,
+      link_text: (link.innerText || '').trim().substring(0, 100),
+      outbound: true,
+      transport_type: 'beacon'
+    });
+  });
 })();

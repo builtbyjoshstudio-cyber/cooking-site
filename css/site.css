@@ -227,6 +227,10 @@
 }
 .buy-alts__links a:hover { color: var(--primary-hover); }
 [data-theme="cast-iron"] .buy-alts__links a:hover { color: var(--primary); text-decoration-thickness: 2px; }
+@media (max-width: 520px) {
+  .buy-alts__links { flex-direction: column; align-items: flex-start; gap: var(--space-2); }
+  .buy-alts__sep { display: none; }
+}
 .buy-card .spec-list .lbl { color: var(--text-muted); }
 .buy-card .spec-list li > span:last-child { text-align: right; }
 .cookbook-page .section-eyebrow { font: 700 var(--text-xs)/1 var(--font-sans); letter-spacing: var(--tracking-eyebrow); text-transform: uppercase; color: var(--primary); margin-bottom: var(--space-3); }
