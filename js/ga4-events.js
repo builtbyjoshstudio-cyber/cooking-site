@@ -38,23 +38,6 @@
     }
   });
 
-  // -- 1b. Redbubble outbound clicks (same pattern; RB's own GA hookup is dead
-  //        Universal Analytics, so our side of the funnel is the measurable side)
-  document.addEventListener('click', function (e) {
-    const link = e.target.closest('a');
-    if (!link || !link.href) return;
-    if (link.href.indexOf('redbubble.com') === -1) return;
-    if (typeof gtag === 'function') {
-      gtag('event', 'redbubble_click', {
-        link_url: link.href,
-        link_domain: 'redbubble.com',
-        link_text: (link.innerText || '').trim().substring(0, 100),
-        outbound: true,
-        transport_type: 'beacon'
-      });
-    }
-  });
-
   // -- 1c. YouTube outbound clicks (same pattern). The kitchen-videos page sends
   //        people to YouTube from several places per video -- the chapter deep-links,
   //        the real-time/uncut button, and "Watch on YouTube" -- so record which one
@@ -75,43 +58,6 @@
       outbound: true,
       transport_type: 'beacon'
     });
-  });
-
-  // -- 1d. Gumroad outbound clicks + add_to_cart -----------------------------
-  document.addEventListener('click', function (e) {
-    const link = e.target.closest('a');
-    if (!link || !link.href) return;
-    if (link.href.indexOf('gumroad.com') === -1) return;
-    if (typeof gtag !== 'function') return;
-    const m = link.href.match(/gumroad\.com\/l\/([\w-]+)/);
-    const itemName = link.getAttribute('data-item-name') || '';
-    const value = parseFloat(link.getAttribute('data-item-price') || '0') || 0;
-    gtag('event', 'gumroad_click', {
-      link_url: link.href,
-      link_domain: 'gumroad.com',
-      product_slug: m ? m[1] : '',
-      item_name: itemName,
-      value: value,
-      currency: 'USD',
-      source_page: window.location.pathname,
-      link_text: (link.innerText || '').trim().substring(0, 100),
-      outbound: true,
-      transport_type: 'beacon'
-    });
-    if (link.hasAttribute('data-item-id')) {
-      gtag('event', 'add_to_cart', {
-        currency: 'USD',
-        value: value,
-        items: [{
-          item_id: link.getAttribute('data-item-id'),
-          item_name: itemName || 'unknown',
-          item_category: link.getAttribute('data-item-category') || 'Ebook',
-          price: value,
-          quantity: 1
-        }],
-        transport_type: 'beacon'
-      });
-    }
   });
 
   // -- 1e. Fourthwall outbound clicks (product pages, no add_to_cart) --------
